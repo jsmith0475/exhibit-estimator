@@ -1,0 +1,51 @@
+{
+  "id": "demo-2026-acme",
+  "clientName": "Acme Hardware",
+  "showName": "National Hardware Show 2026",
+  "boothSize": "20 x 20",
+  "budget": 75000,
+  "budgetItems": [
+    { "description": "Design & Development", "detail": null, "cost": 8500, "qty": 1, "markup": 1.7 },
+    { "description": "Hanging Signs", "detail": "Three (3) 28ft x 28ft x 6ft high hanging signs each includes digitally printed interior and exterior tension fabric skins, aluminum tube frame, pick points for hanging from truss or from facility overhead.", "cost": 22000, "qty": 2, "markup": 1.7 },
+    { "description": "L Shaped Canopy", "detail": "One (1) 36ft x 76ft x 12ft wide x 6 inch high L-shaped canopy includes white tension fabric attached to custom aluminum frame.", "cost": 20000, "qty": 1, "markup": 1.7 },
+    { "description": "Canopy Header Signs", "detail": "Two (2) 28ft wide x 4ft high x 4inch thick single sided SEG fabric signs with rear illuminated dimensional letters.", "cost": 9000, "qty": 2, "markup": 1.7 },
+    { "description": "Storage Room Assembly", "detail": "Aluminum panel system with white Sintra inserts, SEG digitally printed fabric exterior skin. 12ft x 12ft x 10ft high.", "cost": 28000, "qty": 1, "markup": 1.7 },
+    { "description": "Upper Video/Projection Wall", "detail": "Aluminum panel system with white Sintra inserts, SEG digitally printed fabric exterior skin.", "cost": 4000, "qty": 1, "markup": 1.7 },
+    { "description": "Conference Room Assembly", "detail": "28ft long x 12ft wide x 10ft high conference room with aluminum panel system, LED track lighting, SEG graphic wrap.", "cost": 37000, "qty": 1, "markup": 1.7 },
+    { "description": "Double Sided Display Kiosks", "detail": "Three (3) 17ft-6in long x 6ft wide x 10ft high kiosk assemblies with LED light boxes and SEG graphics.", "cost": 20000, "qty": 3, "markup": 1.7 },
+    { "description": "Single Sided Display Kiosk", "detail": "One (1) 17ft-6in long x 6ft wide x 10ft high kiosk assembly.", "cost": 13500, "qty": 1, "markup": 1.7 },
+    { "description": "Vanity Area", "detail": "Three (3) 7ft long x 3ft deep x 8ft high vanity assemblies with laminated finish platforms.", "cost": 15000, "qty": 1, "markup": 1.7 },
+    { "description": "Large Island", "detail": "One (1) client supplied counter modified for product display.", "cost": 5000, "qty": 1, "markup": 1.7 },
+    { "description": "Audio Visual Equipment", "detail": null, "cost": 18000, "qty": 1, "markup": 1.5 },
+    { "description": "Furniture", "detail": null, "cost": 6000, "qty": 1, "markup": 1.5 },
+    { "description": "Shop Set Up", "detail": null, "cost": 65, "qty": 120, "markup": 1.7 },
+    { "description": "Project Coordination / Detailing", "detail": "Project management, CAD drawings, graphic layout.", "cost": 65, "qty": 240, "markup": 1.7 },
+    { "description": "Packing, Crates, or Skids", "detail": null, "cost": 1000, "qty": 23, "markup": 1.7 },
+    { "description": "Contingency and Miscellaneous", "detail": null, "cost": 7500, "qty": 1, "markup": 1.7 }
+  ],
+  "fieldItems": [
+    { "description": "Transportation To/From Show", "cost": 925, "qty": 2, "markup": 1.3 },
+    { "description": "Electrical", "cost": 4450, "qty": 1, "markup": 1.3 },
+    { "description": "Rental Carpet and Padding", "cost": 3600, "qty": 1, "markup": 1.3 },
+    { "description": "Drayage (CWT)", "detail": "Does not include client property.", "cost": 196, "qty": 30, "markup": 1.3 },
+    { "description": "Installation and Dismantle", "detail": "96 hrs Install (ST/OT), 48hrs Dismantle. Includes flooring, exhibit properties, and product displays.", "cost": 170, "qty": 144, "markup": 1.3 },
+    { "description": "Supervision", "detail": "Supervise and manage all labor and service items for I&D.", "cost": 9547.20, "qty": 1, "markup": 1.0 },
+    { "description": "Show-site Materials", "cost": 750, "qty": 1, "markup": 1.3 },
+    { "description": "Expenses", "cost": 4100, "qty": 1, "markup": 1.3 }
+  ],
+  "parts": [],
+  "graphics": [],
+  "crates": [],
+  "freight": {},
+  "settings": {
+    "productionCity": "Las Vegas",
+    "boothType": "Purchase",
+    "estimator": "D. Henclewski",
+    "ae": "",
+    "materialMarkup": 1.59,
+    "buyOutsMarkup": 3.14,
+    "productionDays": 30
+  },
+  "createdAt": "2026-02-25T10:00:00.000Z",
+  "updatedAt": "2026-02-25T11:00:00.000Z"
+}

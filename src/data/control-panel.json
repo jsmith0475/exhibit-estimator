@@ -1,0 +1,1106 @@
+{
+  "laborRates": [
+    {
+      "city": "Atlanta",
+      "warehouse": 23.2,
+      "fringePercent": 0.214,
+      "fringeDollar": 4.9648,
+      "ohPercent": 0.12,
+      "ohDollar": 2.784,
+      "shopCost": 31.544576,
+      "costSeasonAdj": 0,
+      "totalCost": 31.544576,
+      "markup": 2.551944,
+      "rate": 80.5,
+      "seasonalAdjust": 0,
+      "shopSellRate": 80.5
+    },
+    {
+      "city": "Chicago",
+      "warehouse": 40.77,
+      "fringePercent": 0.523,
+      "fringeDollar": 21.32271,
+      "ohPercent": 0.12,
+      "ohDollar": 4.8924,
+      "shopCost": 69.543835,
+      "costSeasonAdj": 0,
+      "totalCost": 69.543835,
+      "markup": 1.337286,
+      "rate": 93,
+      "seasonalAdjust": 0,
+      "shopSellRate": 93
+    },
+    {
+      "city": "Dallas",
+      "warehouse": 21.71,
+      "fringePercent": 0.223,
+      "fringeDollar": 4.84133,
+      "ohPercent": 0.12,
+      "ohDollar": 2.6052,
+      "shopCost": 29.73749,
+      "costSeasonAdj": 0,
+      "totalCost": 29.73749,
+      "markup": 2.707021,
+      "rate": 80.5,
+      "seasonalAdjust": 0,
+      "shopSellRate": 80.5
+    },
+    {
+      "city": "Las Vegas",
+      "warehouse": 30.33,
+      "fringePercent": 0.497,
+      "fringeDollar": 15.07401,
+      "ohPercent": 0.12,
+      "ohDollar": 3.6396,
+      "shopCost": 50.852491,
+      "costSeasonAdj": 0,
+      "totalCost": 50.852491,
+      "markup": 1.887813,
+      "rate": 96,
+      "seasonalAdjust": 0,
+      "shopSellRate": 96
+    },
+    {
+      "city": "Los Angeles",
+      "warehouse": 31.98,
+      "fringePercent": 0.468,
+      "fringeDollar": 14.96664,
+      "ohPercent": 0.12,
+      "ohDollar": 3.8376,
+      "shopCost": 52.580237,
+      "costSeasonAdj": 0,
+      "totalCost": 52.580237,
+      "markup": 1.673633,
+      "rate": 88,
+      "seasonalAdjust": 0,
+      "shopSellRate": 88
+    },
+    {
+      "city": "Minneapolis",
+      "warehouse": 24.47,
+      "fringePercent": 0.651,
+      "fringeDollar": 15.92997,
+      "ohPercent": 0.12,
+      "ohDollar": 2.9364,
+      "shopCost": 45.247966,
+      "costSeasonAdj": 0,
+      "totalCost": 45.247966,
+      "markup": 2.055341,
+      "rate": 93,
+      "seasonalAdjust": 0,
+      "shopSellRate": 93
+    },
+    {
+      "city": "New Orleans",
+      "warehouse": 20.39,
+      "fringePercent": 0.262,
+      "fringeDollar": 5.34218,
+      "ohPercent": 0.12,
+      "ohDollar": 2.4468,
+      "shopCost": 28.820042,
+      "costSeasonAdj": 0,
+      "totalCost": 28.820042,
+      "markup": 2.793195,
+      "rate": 80.5,
+      "seasonalAdjust": 0,
+      "shopSellRate": 80.5
+    },
+    {
+      "city": "New York",
+      "warehouse": 27.31,
+      "fringePercent": 0.72,
+      "fringeDollar": 19.6632,
+      "ohPercent": 0.12,
+      "ohDollar": 3.2772,
+      "shopCost": 52.609984,
+      "costSeasonAdj": 0,
+      "totalCost": 52.609984,
+      "markup": 1.720206,
+      "rate": 90.5,
+      "seasonalAdjust": 0,
+      "shopSellRate": 90.5
+    },
+    {
+      "city": "Orlando",
+      "warehouse": 24.75,
+      "fringePercent": 0.294,
+      "fringeDollar": 7.2765,
+      "ohPercent": 0.12,
+      "ohDollar": 2.97,
+      "shopCost": 35.86968,
+      "costSeasonAdj": 0,
+      "totalCost": 35.86968,
+      "markup": 2.244235,
+      "rate": 80.5,
+      "seasonalAdjust": 0,
+      "shopSellRate": 80.5
+    },
+    {
+      "city": "Phoenix",
+      "warehouse": 19.62,
+      "fringePercent": 0.223,
+      "fringeDollar": 4.37526,
+      "ohPercent": 0.12,
+      "ohDollar": 2.3544,
+      "shopCost": 26.874691,
+      "costSeasonAdj": 0,
+      "totalCost": 26.874691,
+      "markup": 3.162827,
+      "rate": 85,
+      "seasonalAdjust": 0,
+      "shopSellRate": 85
+    },
+    {
+      "city": "Reno",
+      "warehouse": 22.14,
+      "fringePercent": 0.637,
+      "fringeDollar": 14.10318,
+      "ohPercent": 0.12,
+      "ohDollar": 2.6568,
+      "shopCost": 40.592362,
+      "costSeasonAdj": 0,
+      "totalCost": 40.592362,
+      "markup": 2.303389,
+      "rate": 93.5,
+      "seasonalAdjust": 0,
+      "shopSellRate": 93.5
+    },
+    {
+      "city": "San Diego",
+      "warehouse": 31.25,
+      "fringePercent": 0.459,
+      "fringeDollar": 14.34375,
+      "ohPercent": 0.12,
+      "ohDollar": 3.75,
+      "shopCost": 51.065,
+      "costSeasonAdj": 0,
+      "totalCost": 51.065,
+      "markup": 1.723294,
+      "rate": 88,
+      "seasonalAdjust": 0,
+      "shopSellRate": 88
+    },
+    {
+      "city": "San Fran",
+      "warehouse": 39.07,
+      "fringePercent": 0.512,
+      "fringeDollar": 20.00384,
+      "ohPercent": 0.12,
+      "ohDollar": 4.6884,
+      "shopCost": 66.162701,
+      "costSeasonAdj": 0,
+      "totalCost": 66.162701,
+      "markup": 1.450969,
+      "rate": 96,
+      "seasonalAdjust": 0,
+      "shopSellRate": 96
+    },
+    {
+      "city": "Seattle",
+      "warehouse": 26.09,
+      "fringePercent": 0.598,
+      "fringeDollar": 15.60182,
+      "ohPercent": 0.12,
+      "ohDollar": 3.1308,
+      "shopCost": 46.694838,
+      "costSeasonAdj": 0,
+      "totalCost": 46.694838,
+      "markup": 1.873869,
+      "rate": 87.5,
+      "seasonalAdjust": 0,
+      "shopSellRate": 87.5
+    },
+    {
+      "city": "Washington DC",
+      "warehouse": 23.06,
+      "fringePercent": 0.413,
+      "fringeDollar": 9.52378,
+      "ohPercent": 0.12,
+      "ohDollar": 2.7672,
+      "shopCost": 36.493834,
+      "costSeasonAdj": 0,
+      "totalCost": 36.493834,
+      "markup": 2.479871,
+      "rate": 90.5,
+      "seasonalAdjust": 0,
+      "shopSellRate": 90.5
+    }
+  ],
+  "rushPricing": [
+    {
+      "type": "White  FC (3/16\")",
+      "baseCost": 7.35,
+      "over45days": 1.14,
+      "days45to30": 1.39,
+      "days29to15": 2.1,
+      "days15to8": 2.71,
+      "days7to4": 4.14,
+      "days3": 7.35
+    },
+    {
+      "type": "White FC (1/2\")",
+      "baseCost": 8.23,
+      "over45days": 1.2,
+      "days45to30": 1.47,
+      "days29to15": 2.26,
+      "days15to8": 2.93,
+      "days7to4": 4.54,
+      "days3": 8.23
+    },
+    {
+      "type": "Foamacell or Sintra",
+      "baseCost": 9.4,
+      "over45days": 1.48,
+      "days45to30": 1.85,
+      "days29to15": 2.6,
+      "days15to8": 3.32,
+      "days7to4": 5.25,
+      "days3": 9.4
+    },
+    {
+      "type": "Tuff Coat",
+      "baseCost": 8.25,
+      "over45days": 1.36,
+      "days45to30": 1.7,
+      "days29to15": 2.37,
+      "days15to8": 3.02,
+      "days7to4": 4.69,
+      "days3": 8.25
+    },
+    {
+      "type": "Corlite or Hardboard",
+      "baseCost": 7.45,
+      "over45days": 1.28,
+      "days45to30": 1.59,
+      "days29to15": 2.21,
+      "days15to8": 2.81,
+      "days7to4": 4.31,
+      "days3": 7.45
+    },
+    {
+      "type": "Digital Print on Acrylic",
+      "baseCost": 12.7,
+      "over45days": 1.81,
+      "days45to30": 2.27,
+      "days29to15": 3.26,
+      "days15to8": 4.17,
+      "days7to4": 6.83,
+      "days3": 12.7
+    },
+    {
+      "type": "Duratrans (w/acrylic)",
+      "baseCost": 34.5,
+      "over45days": 18.37,
+      "days45to30": 22.55,
+      "days29to15": 26.54,
+      "days15to8": 29.19,
+      "days7to4": 32.37,
+      "days3": 34.5
+    },
+    {
+      "type": "Duratrans (no substrate)",
+      "baseCost": 24.2,
+      "over45days": 13.03,
+      "days45to30": 15.82,
+      "days29to15": 18.62,
+      "days15to8": 20.48,
+      "days7to4": 22.71,
+      "days3": 24.2
+    },
+    {
+      "type": "UV Lexan 1/8\"",
+      "baseCost": 25.35,
+      "over45days": 3.07,
+      "days45to30": 3.92,
+      "days29to15": 5.79,
+      "days15to8": 7.46,
+      "days7to4": 12.9,
+      "days3": 25.35
+    },
+    {
+      "type": "PETG",
+      "baseCost": 18.2,
+      "over45days": 2.36,
+      "days45to30": 2.99,
+      "days29to15": 4.36,
+      "days15to8": 5.6,
+      "days7to4": 9.47,
+      "days3": 18.2
+    },
+    {
+      "type": "Styrene",
+      "baseCost": 7.02,
+      "over45days": 1.11,
+      "days45to30": 1.36,
+      "days29to15": 2.04,
+      "days15to8": 2.63,
+      "days7to4": 3.99,
+      "days3": 7.02
+    },
+    {
+      "type": "Gatorboard",
+      "baseCost": 11.31,
+      "over45days": 1.42,
+      "days45to30": 1.75,
+      "days29to15": 2.82,
+      "days15to8": 3.68,
+      "days7to4": 5.94,
+      "days3": 11.31
+    },
+    {
+      "type": "Gatorboard (1/2\")",
+      "baseCost": 14.72,
+      "over45days": 1.67,
+      "days45to30": 2.06,
+      "days29to15": 3.44,
+      "days15to8": 4.52,
+      "days7to4": 7.49,
+      "days3": 14.72
+    },
+    {
+      "type": "Bioboard (1/2\")",
+      "baseCost": 11.97,
+      "over45days": 1.47,
+      "days45to30": 1.81,
+      "days29to15": 2.94,
+      "days15to8": 3.84,
+      "days7to4": 6.24,
+      "days3": 11.97
+    },
+    {
+      "type": "Banner Vinyl",
+      "baseCost": 5.54,
+      "over45days": 3,
+      "days45to30": 3.92,
+      "days29to15": 4.62,
+      "days15to8": 4.8,
+      "days7to4": 5.08,
+      "days3": 5.54
+    },
+    {
+      "type": "Banner Mesh",
+      "baseCost": 7.34,
+      "over45days": 3.97,
+      "days45to30": 5.2,
+      "days29to15": 6.12,
+      "days15to8": 6.36,
+      "days7to4": 6.73,
+      "days3": 7.34
+    },
+    {
+      "type": "Banner Fabric",
+      "baseCost": 11.2,
+      "over45days": 6.03,
+      "days45to30": 7.32,
+      "days29to15": 8.62,
+      "days15to8": 9.48,
+      "days7to4": 10.51,
+      "days3": 11.2
+    },
+    {
+      "type": "Digital Print (DP no substrate)",
+      "baseCost": 2.4,
+      "over45days": 0.78,
+      "days45to30": 0.94,
+      "days29to15": 1.2,
+      "days15to8": 1.5,
+      "days7to4": 1.89,
+      "days3": 2.4
+    },
+    {
+      "type": "Pressure Sensitive Vinyl (PSV)",
+      "baseCost": 13.8,
+      "over45days": 7.43,
+      "days45to30": 9.02,
+      "days29to15": 10.62,
+      "days15to8": 11.68,
+      "days7to4": 12.95,
+      "days3": 13.8
+    },
+    {
+      "type": "Window Cling",
+      "baseCost": 12.5,
+      "over45days": 6.73,
+      "days45to30": 8.17,
+      "days29to15": 9.62,
+      "days15to8": 10.58,
+      "days7to4": 11.73,
+      "days3": 12.5
+    },
+    {
+      "type": "Decal",
+      "baseCost": 4.92,
+      "over45days": 1.2,
+      "days45to30": 1.48,
+      "days29to15": 2.04,
+      "days15to8": 2.42,
+      "days7to4": 2.98,
+      "days3": 4.92
+    },
+    {
+      "type": "Encapsulate",
+      "baseCost": 4.26,
+      "over45days": 1.09,
+      "days45to30": 1.34,
+      "days29to15": 1.82,
+      "days15to8": 2.18,
+      "days7to4": 2.69,
+      "days3": 4.26
+    },
+    {
+      "type": "Applied Vinyl (not on substrate)",
+      "baseCost": 3.28,
+      "over45days": 1.06,
+      "days45to30": 1.29,
+      "days29to15": 1.64,
+      "days15to8": 2.05,
+      "days7to4": 2.59,
+      "days3": 3.28
+    },
+    {
+      "type": "3M Velcro",
+      "baseCost": 1.85,
+      "over45days": 1.85,
+      "days45to30": 1.85,
+      "days29to15": 1.85,
+      "days15to8": 1.85,
+      "days7to4": 1.85,
+      "days3": 1.85
+    }
+  ],
+  "boothTypes": [
+    "Rental",
+    "Purchase",
+    "Custom Purchase",
+    "Custom Rental",
+    "Standard Panel Rental",
+    "Graphics"
+  ],
+  "boothSizes": [
+    {
+      "size": "10 x 10",
+      "sqft": 100,
+      "trailerReq": 0.25
+    },
+    {
+      "size": "10 x 20",
+      "sqft": 200,
+      "trailerReq": 0.25
+    },
+    {
+      "size": "10 x 30",
+      "sqft": 300,
+      "trailerReq": 0.5
+    },
+    {
+      "size": "10 x 40",
+      "sqft": 400,
+      "trailerReq": 0.5
+    },
+    {
+      "size": "10 x 50",
+      "sqft": 500,
+      "trailerReq": 0.75
+    },
+    {
+      "size": "10 x 60",
+      "sqft": 600,
+      "trailerReq": 0.75
+    },
+    {
+      "size": "10 x 70",
+      "sqft": 700,
+      "trailerReq": 0.75
+    },
+    {
+      "size": "10 x 80",
+      "sqft": 800,
+      "trailerReq": 1
+    },
+    {
+      "size": "10 x 90",
+      "sqft": 900,
+      "trailerReq": 1
+    },
+    {
+      "size": "10 x 100",
+      "sqft": 1000,
+      "trailerReq": 1
+    },
+    {
+      "size": "10 x 110",
+      "sqft": 1100,
+      "trailerReq": 1
+    },
+    {
+      "size": "10 x 120",
+      "sqft": 1200,
+      "trailerReq": 1
+    },
+    {
+      "size": "20 x 20",
+      "sqft": 400,
+      "trailerReq": 0.5
+    },
+    {
+      "size": "20 x 30",
+      "sqft": 600,
+      "trailerReq": 0.75
+    },
+    {
+      "size": "20 x 40",
+      "sqft": 800,
+      "trailerReq": 1
+    },
+    {
+      "size": "20 x 50",
+      "sqft": 1000,
+      "trailerReq": 1
+    },
+    {
+      "size": "20 x 60",
+      "sqft": 1200,
+      "trailerReq": 1
+    },
+    {
+      "size": "20 x 70",
+      "sqft": 1400,
+      "trailerReq": 1
+    },
+    {
+      "size": "20 x 80",
+      "sqft": 1600,
+      "trailerReq": 1.25
+    },
+    {
+      "size": "20 x 90",
+      "sqft": 1800,
+      "trailerReq": 1.25
+    },
+    {
+      "size": "20 x 100",
+      "sqft": 2000,
+      "trailerReq": 1.5
+    },
+    {
+      "size": "20 x 110",
+      "sqft": 2200,
+      "trailerReq": 1.5
+    },
+    {
+      "size": "20 x 120",
+      "sqft": 2400,
+      "trailerReq": 1.5
+    },
+    {
+      "size": "30 x 30",
+      "sqft": 900,
+      "trailerReq": 1
+    },
+    {
+      "size": "30 x 40",
+      "sqft": 1200,
+      "trailerReq": 1
+    },
+    {
+      "size": "30 x 50",
+      "sqft": 1500,
+      "trailerReq": 1
+    },
+    {
+      "size": "30 x 60",
+      "sqft": 1800,
+      "trailerReq": 1.25
+    },
+    {
+      "size": "30 x 70",
+      "sqft": 2100,
+      "trailerReq": 1.5
+    },
+    {
+      "size": "30 x 80",
+      "sqft": 2400,
+      "trailerReq": 1.5
+    },
+    {
+      "size": "30 x 90",
+      "sqft": 2700,
+      "trailerReq": 1.75
+    },
+    {
+      "size": "30 x 100",
+      "sqft": 3000,
+      "trailerReq": 2
+    },
+    {
+      "size": "30 x 110",
+      "sqft": 3300,
+      "trailerReq": 2
+    },
+    {
+      "size": "30 x 120",
+      "sqft": 3600,
+      "trailerReq": 2
+    },
+    {
+      "size": "40 x 40",
+      "sqft": 1600,
+      "trailerReq": 1.25
+    },
+    {
+      "size": "40 x 50",
+      "sqft": 2000,
+      "trailerReq": 1.5
+    },
+    {
+      "size": "40 x 60",
+      "sqft": 2400,
+      "trailerReq": 1.5
+    },
+    {
+      "size": "40 x 70",
+      "sqft": 2800,
+      "trailerReq": 1.75
+    },
+    {
+      "size": "40 x 80",
+      "sqft": 3200,
+      "trailerReq": 2
+    },
+    {
+      "size": "40 x 90",
+      "sqft": 3600,
+      "trailerReq": 2
+    },
+    {
+      "size": "40 x 100",
+      "sqft": 4000,
+      "trailerReq": 2
+    },
+    {
+      "size": "40 x 110",
+      "sqft": 4400,
+      "trailerReq": 2
+    },
+    {
+      "size": "40 x 120",
+      "sqft": 4800,
+      "trailerReq": 2
+    },
+    {
+      "size": "50 x 50",
+      "sqft": 2500,
+      "trailerReq": 1.5
+    },
+    {
+      "size": "50 x 60",
+      "sqft": 3000,
+      "trailerReq": 1.75
+    },
+    {
+      "size": "50 x 70",
+      "sqft": 3500,
+      "trailerReq": 2
+    },
+    {
+      "size": "50 x 80",
+      "sqft": 4000,
+      "trailerReq": 2
+    },
+    {
+      "size": "50 x 90",
+      "sqft": 4500,
+      "trailerReq": 2
+    },
+    {
+      "size": "50 x 100",
+      "sqft": 5000,
+      "trailerReq": 2
+    },
+    {
+      "size": "50 x 110",
+      "sqft": 5500,
+      "trailerReq": 2.5
+    },
+    {
+      "size": "50 x 120",
+      "sqft": 6000,
+      "trailerReq": 3
+    },
+    {
+      "size": "60 x 60",
+      "sqft": 3600,
+      "trailerReq": 2
+    },
+    {
+      "size": "60 x 70",
+      "sqft": 4200,
+      "trailerReq": 2
+    },
+    {
+      "size": "60 x 80",
+      "sqft": 4800,
+      "trailerReq": 2
+    },
+    {
+      "size": "60 x 90",
+      "sqft": 5400,
+      "trailerReq": 2.5
+    },
+    {
+      "size": "60 x 100",
+      "sqft": 6000,
+      "trailerReq": 3
+    },
+    {
+      "size": "60 x 110",
+      "sqft": 6600,
+      "trailerReq": 3
+    },
+    {
+      "size": "60 x 120",
+      "sqft": 7200,
+      "trailerReq": 3
+    },
+    {
+      "size": "70 x 70",
+      "sqft": 4900,
+      "trailerReq": 2
+    },
+    {
+      "size": "70 x 80",
+      "sqft": 5600,
+      "trailerReq": 2.5
+    },
+    {
+      "size": "70 x 90",
+      "sqft": 6300,
+      "trailerReq": 3
+    },
+    {
+      "size": "70 x 100",
+      "sqft": 7000,
+      "trailerReq": 3
+    },
+    {
+      "size": "70 x 110",
+      "sqft": 7700,
+      "trailerReq": 3
+    },
+    {
+      "size": "70 x 120",
+      "sqft": 8400,
+      "trailerReq": 3
+    },
+    {
+      "size": "80 x 80",
+      "sqft": 6400,
+      "trailerReq": 3
+    },
+    {
+      "size": "80 x 90",
+      "sqft": 7200,
+      "trailerReq": 3
+    },
+    {
+      "size": "80 x 100",
+      "sqft": 8000,
+      "trailerReq": 3
+    },
+    {
+      "size": "80 x 110",
+      "sqft": 8800,
+      "trailerReq": 3
+    },
+    {
+      "size": "80 x 120",
+      "sqft": 9600,
+      "trailerReq": 3
+    },
+    {
+      "size": "90 x 90",
+      "sqft": 8100,
+      "trailerReq": 3
+    },
+    {
+      "size": "90 x 100",
+      "sqft": 9000,
+      "trailerReq": 3
+    },
+    {
+      "size": "90 x 110",
+      "sqft": 9900,
+      "trailerReq": 3
+    },
+    {
+      "size": "90 x 120",
+      "sqft": 10800,
+      "trailerReq": 3
+    },
+    {
+      "size": "100 x 100",
+      "sqft": 10000,
+      "trailerReq": 3
+    },
+    {
+      "size": "100 x 110",
+      "sqft": 11000,
+      "trailerReq": 3
+    },
+    {
+      "size": "100 x 120",
+      "sqft": 12000,
+      "trailerReq": 3
+    },
+    {
+      "size": "100 x 130",
+      "sqft": 13000,
+      "trailerReq": 3
+    },
+    {
+      "size": "100 x 140",
+      "sqft": 14000,
+      "trailerReq": 3
+    },
+    {
+      "size": "100 x 150",
+      "sqft": 15000,
+      "trailerReq": 3
+    }
+  ],
+  "showLocations": [
+    {
+      "location": "Anaheim, CA",
+      "column": "D"
+    },
+    {
+      "location": "Atlanta, GA",
+      "column": "E"
+    },
+    {
+      "location": "Atlantic City, NJ",
+      "column": "F"
+    },
+    {
+      "location": "Austin, TX",
+      "column": "G"
+    },
+    {
+      "location": "Baltimore, MD",
+      "column": "H"
+    },
+    {
+      "location": "Boston, MA",
+      "column": "I"
+    },
+    {
+      "location": "Charlotte, NC",
+      "column": "J"
+    },
+    {
+      "location": "Chicago, IL",
+      "column": "K"
+    },
+    {
+      "location": "Cincinnati, OH",
+      "column": "L"
+    },
+    {
+      "location": "Cleveland, OH",
+      "column": "M"
+    },
+    {
+      "location": "Columbus, OH",
+      "column": "N"
+    },
+    {
+      "location": "Dallas, TX",
+      "column": "O"
+    },
+    {
+      "location": "Denver, CO",
+      "column": "P"
+    },
+    {
+      "location": "Detroit, MI",
+      "column": "Q"
+    },
+    {
+      "location": "Ft. Lauderdale, FL",
+      "column": "R"
+    },
+    {
+      "location": "Houston, TX",
+      "column": "S"
+    },
+    {
+      "location": "Indianapolis, IN",
+      "column": "T"
+    },
+    {
+      "location": "Jacksonville, FL",
+      "column": "U"
+    },
+    {
+      "location": "Kansas City, MO",
+      "column": "V"
+    },
+    {
+      "location": "Lakeland, FL",
+      "column": "W"
+    },
+    {
+      "location": "Las Vegas, NV",
+      "column": "X"
+    },
+    {
+      "location": "Long Beach, CA",
+      "column": "Y"
+    },
+    {
+      "location": "Los Angeles, CA",
+      "column": "Z"
+    },
+    {
+      "location": "Miami, FL",
+      "column": "AA"
+    },
+    {
+      "location": "Milwaukee, WI",
+      "column": "AB"
+    },
+    {
+      "location": "Minneapolis, MN",
+      "column": "AC"
+    },
+    {
+      "location": "Nashville, TN",
+      "column": "AD"
+    },
+    {
+      "location": "New Orleans, LA",
+      "column": "AE"
+    },
+    {
+      "location": "New York, NY",
+      "column": "AF"
+    },
+    {
+      "location": "Orlando, FL",
+      "column": "AG"
+    },
+    {
+      "location": "Oshkosh, WI",
+      "column": "AH"
+    },
+    {
+      "location": "Philadelphia, PA",
+      "column": "AI"
+    },
+    {
+      "location": "Phoenix, AZ",
+      "column": "AJ"
+    },
+    {
+      "location": "Pittsburgh, PA",
+      "column": "AK"
+    },
+    {
+      "location": "Portland, OR",
+      "column": "AL"
+    },
+    {
+      "location": "Reno, NV",
+      "column": "AM"
+    },
+    {
+      "location": "Richmond, VA",
+      "column": "AN"
+    },
+    {
+      "location": "Sacramento, CA",
+      "column": "AO"
+    },
+    {
+      "location": "Salt Lake City, UT",
+      "column": "AP"
+    },
+    {
+      "location": "San Antonio, TX",
+      "column": "AQ"
+    },
+    {
+      "location": "San Diego, CA",
+      "column": "AR"
+    },
+    {
+      "location": "San Francisco, CA",
+      "column": "AS"
+    },
+    {
+      "location": "San Jose, CA",
+      "column": "AT"
+    },
+    {
+      "location": "Seattle, WA",
+      "column": "AU"
+    },
+    {
+      "location": "St. Louis, MO",
+      "column": "AV"
+    },
+    {
+      "location": "Tampa, FL",
+      "column": "AW"
+    },
+    {
+      "location": "Washington, DC",
+      "column": "AX"
+    }
+  ],
+  "aeList": [
+    "Steven Rokiki"
+  ],
+  "estimatorList": [
+    "Henclewski, David",
+    "Davis, Sam"
+  ],
+  "trailerOptions": [
+    0.25,
+    0.5,
+    0.75,
+    1,
+    1.5,
+    2,
+    2.5,
+    3,
+    3.5,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    30,
+    40,
+    50
+  ],
+  "defaults": {
+    "materialMarkup": 1.59,
+    "buyOutsMarkup": 3.14,
+    "productionDays": 30,
+    "defaultMarkup": 1.7,
+    "fieldServicesMarkup": 1.3
+  }
+}

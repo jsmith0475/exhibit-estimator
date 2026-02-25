@@ -1,0 +1,211 @@
+{
+  "substrates": [
+    {
+      "type": "Foamacell or Sintra",
+      "costPerSF": 9.4,
+      "sellPerSF": 18.8
+    },
+    {
+      "type": "Foamacell or Sintra",
+      "costPerSF": 9.4,
+      "sellPerSF": 18.8
+    },
+    {
+      "type": "Foamacell or Sintra",
+      "costPerSF": 9.4,
+      "sellPerSF": 18.8
+    },
+    {
+      "type": "Banner Vinyl",
+      "costPerSF": 5.54,
+      "sellPerSF": 11.08
+    },
+    {
+      "type": "White  FC (3/16\")",
+      "costPerSF": 7.35,
+      "sellPerSF": 14.7
+    },
+    {
+      "type": "White  FC (3/16\")",
+      "costPerSF": 7.35,
+      "sellPerSF": 14.7
+    },
+    {
+      "type": "White  FC (3/16\")",
+      "costPerSF": 7.35,
+      "sellPerSF": 14.7
+    },
+    {
+      "type": "White  FC (3/16\")",
+      "costPerSF": 7.35,
+      "sellPerSF": 14.7
+    },
+    {
+      "type": "White  FC (3/16\")",
+      "costPerSF": 7.35,
+      "sellPerSF": 14.7
+    },
+    {
+      "type": "White  FC (3/16\")",
+      "costPerSF": 7.35,
+      "sellPerSF": 14.7
+    },
+    {
+      "type": "White  FC (3/16\")",
+      "costPerSF": 7.35,
+      "sellPerSF": 14.7
+    },
+    {
+      "type": "White  FC (3/16\")",
+      "costPerSF": 7.35,
+      "sellPerSF": 14.7
+    },
+    {
+      "type": "Pressure Sensitive Vinyl (PSV)",
+      "costPerSF": 13.8,
+      "sellPerSF": 27.6
+    },
+    {
+      "type": "Foamacell or Sintra",
+      "costPerSF": 9.4,
+      "sellPerSF": 18.8
+    },
+    {
+      "type": "Foamacell or Sintra",
+      "costPerSF": 9.4,
+      "sellPerSF": 18.8
+    },
+    {
+      "type": "Foamacell or Sintra",
+      "costPerSF": 10,
+      "sellPerSF": 20
+    },
+    {
+      "type": "Foamacell or Sintra",
+      "costPerSF": 9.4,
+      "sellPerSF": 18.8
+    },
+    {
+      "type": "Foamacell or Sintra",
+      "costPerSF": 9.4,
+      "sellPerSF": 18.8
+    },
+    {
+      "type": "Foamacell or Sintra",
+      "costPerSF": 9.4,
+      "sellPerSF": 18.8
+    },
+    {
+      "type": "Banner Fabric",
+      "costPerSF": 11.2,
+      "sellPerSF": 22.4
+    },
+    {
+      "type": "Foamacell or Sintra",
+      "costPerSF": 9.4,
+      "sellPerSF": 18.8
+    }
+  ],
+  "materials": [
+    {
+      "description": "CNC - Bits, Oil, Misc Parts, Etc - Lot",
+      "costEach": 14.75
+    },
+    {
+      "description": "1\" Velcro Tape (black or white) Per Foot",
+      "costEach": 1.16
+    },
+    {
+      "description": "3/16\" Gatorfoam - white 4 x 8",
+      "costEach": 28.83
+    },
+    {
+      "description": "3/16\" Gatorfoam - black 4 x 8",
+      "costEach": 29.72
+    },
+    {
+      "description": "3/16\" Gatorfoam - white 5 x 10",
+      "costEach": 56.77
+    },
+    {
+      "description": "3/16\" Gatorfoam - black 5 x 10",
+      "costEach": 57.94
+    },
+    {
+      "description": "1/2\" Gatorfoam - white 4 x 8",
+      "costEach": 45.49
+    },
+    {
+      "description": "1/2\" Gatorfoam - black 4 x 8",
+      "costEach": 46.9
+    },
+    {
+      "description": "1/2\" Gatorfoam - white 5 x 10",
+      "costEach": 86.96
+    },
+    {
+      "description": "1/2\" Gatorfoam - black 5 x 10",
+      "costEach": 87.33
+    },
+    {
+      "description": "3/4\" Gatorfoam - white 4 x 8",
+      "costEach": 52.61
+    },
+    {
+      "description": "3/4\" Gatorfoam - black 4 x 8",
+      "costEach": 54.22
+    },
+    {
+      "description": "3/4\" GatorFoam - white 5 x 10",
+      "costEach": 103.11
+    },
+    {
+      "description": "3/4\" Gatorfoam - black 5 x 10",
+      "costEach": 100.68
+    },
+    {
+      "description": "1\" Gatorfoam - white 4 x 8",
+      "costEach": 62.93
+    },
+    {
+      "description": "1\" Gatorfoam - black 4 x 8",
+      "costEach": 64.83
+    },
+    {
+      "description": "1\" Gatorfoam - white 5 x 10",
+      "costEach": 104.64
+    },
+    {
+      "description": "1\" Gatorfoam - black 5 x 10",
+      "costEach": 104.87
+    },
+    {
+      "description": "1-1/2\" Gatorfoam - white 4 x 8",
+      "costEach": 82.74
+    },
+    {
+      "description": "1-1/2\" Gatorfoam - black 4 x 8",
+      "costEach": 85.19
+    },
+    {
+      "description": "1-1/2\" Gatorfoam - white 5 x 10",
+      "costEach": 140.91
+    },
+    {
+      "description": "2\" Gatorfoam - white 4 x 8",
+      "costEach": 108.92
+    },
+    {
+      "description": "2\" Gatorfoam - black 4 x 8",
+      "costEach": 114.11
+    },
+    {
+      "description": "2\" GatorFoam - black 4 x 8",
+      "costEach": 133.9
+    },
+    {
+      "description": "Item",
+      "costEach": "Cost Each"
+    }
+  ]
+}

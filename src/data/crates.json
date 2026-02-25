@@ -1,0 +1,320 @@
+{
+  "templates": [
+    {
+      "name": "Custom Skid 48\" x 96\"",
+      "materialCost": 50,
+      "packagingCost": 50,
+      "carpenterHours": 1,
+      "weight": 50
+    },
+    {
+      "name": "Open Crate / Stack Rack",
+      "materialCost": 100,
+      "packagingCost": 50,
+      "carpenterHours": 1,
+      "weight": 100
+    },
+    {
+      "name": "Standard Stack Rack 38\" x 92\" x 4' Legs",
+      "materialCost": 275,
+      "packagingCost": 50,
+      "carpenterHours": 1,
+      "weight": 150
+    },
+    {
+      "name": "Standard Stack Rack 45\" x 92\" x 4' Legs",
+      "materialCost": 325,
+      "packagingCost": 50,
+      "carpenterHours": 1.5,
+      "weight": 175
+    },
+    {
+      "name": "Class A Crate 48\" x 48\" x 96\"",
+      "materialCost": 450,
+      "packagingCost": 75,
+      "carpenterHours": 2,
+      "weight": 200
+    },
+    {
+      "name": "Class A Crate 48\" x 96\" x 96\"",
+      "materialCost": 650,
+      "packagingCost": 100,
+      "carpenterHours": 3,
+      "weight": 300
+    },
+    {
+      "name": "Class A Crate 48\" x 48\" x 48\"",
+      "materialCost": 350,
+      "packagingCost": 50,
+      "carpenterHours": 1.5,
+      "weight": 150
+    }
+  ],
+  "rawData": [
+    {
+      "name": "Skid",
+      "materialCost": 50,
+      "carpenterHours": 1
+    },
+    {
+      "name": "Custom Skid 48\" x 96\"",
+      "materialCost": 100,
+      "carpenterHours": 1
+    },
+    {
+      "name": "Rack - 38\" x 92\" x 4' Legs",
+      "materialCost": 275,
+      "carpenterHours": 1
+    },
+    {
+      "name": "2\" x 4\" x 16'  Fir Lumber",
+      "materialCost": 0.31375,
+      "carpenterHours": 9
+    },
+    {
+      "name": "Hardware - Lot",
+      "materialCost": 15,
+      "carpenterHours": 1
+    },
+    {
+      "name": "1\" x 4\" x 16' - Poplar/Alder Finger Joint Per Length",
+      "materialCost": 0.96,
+      "carpenterHours": 0.75
+    },
+    {
+      "name": "3/4\" ACX Pine/Fir Plywood 4 x 8",
+      "materialCost": 28.43,
+      "carpenterHours": 9.75
+    },
+    {
+      "name": "3/8\" AC Fir Plywood 4x8",
+      "materialCost": 18.67,
+      "carpenterHours": 1
+    },
+    {
+      "name": "3/8\" CDX 4x8",
+      "materialCost": 12.34,
+      "carpenterHours": 1
+    },
+    {
+      "name": "Hinges",
+      "materialCost": 2.22,
+      "carpenterHours": 1
+    },
+    {
+      "name": "Hasps and Staples",
+      "materialCost": 2.57,
+      "carpenterHours": 1
+    },
+    {
+      "name": "Internal Blocking",
+      "materialCost": 25,
+      "carpenterHours": 1
+    },
+    {
+      "name": "2\" x 4\" x 16'  Fir Lumber",
+      "materialCost": 0.31375,
+      "carpenterHours": 10.5
+    },
+    {
+      "name": "Hardware - Lot",
+      "materialCost": 15,
+      "carpenterHours": 1
+    },
+    {
+      "name": "1\" x 4\" x 16' - Poplar/Alder Finger Joint Per Length",
+      "materialCost": 0.96,
+      "carpenterHours": 0.75
+    },
+    {
+      "name": "3/4\" ACX Pine/Fir Plywood 4 x 8",
+      "materialCost": 28.43,
+      "carpenterHours": 11.25
+    },
+    {
+      "name": "3/8\" AC Fir Plywood 4x8",
+      "materialCost": 18.67,
+      "carpenterHours": 1
+    },
+    {
+      "name": "3/8\" CDX 4x8",
+      "materialCost": 12.34,
+      "carpenterHours": 1
+    },
+    {
+      "name": "Hinges",
+      "materialCost": 2.22,
+      "carpenterHours": 1
+    },
+    {
+      "name": "Hasps and Staples",
+      "materialCost": 2.57,
+      "carpenterHours": 1
+    },
+    {
+      "name": "Internal Blocking",
+      "materialCost": 25,
+      "carpenterHours": 1
+    },
+    {
+      "name": "2\" x 4\" x 16'  Fir Lumber",
+      "materialCost": 0.31375,
+      "carpenterHours": 11.75
+    },
+    {
+      "name": "Hardware - Lot",
+      "materialCost": 15,
+      "carpenterHours": 1
+    },
+    {
+      "name": "1\" x 4\" x 16' - Poplar/Alder Finger Joint Per Length",
+      "materialCost": 0.96,
+      "carpenterHours": 0.75
+    },
+    {
+      "name": "3/4\" ACX Pine/Fir Plywood 4 x 8",
+      "materialCost": 28.43,
+      "carpenterHours": 12.5
+    },
+    {
+      "name": "3/8\" AC Fir Plywood 4x8",
+      "materialCost": 18.67,
+      "carpenterHours": 1
+    },
+    {
+      "name": "3/8\" CDX 4x8",
+      "materialCost": 12.34,
+      "carpenterHours": 1
+    },
+    {
+      "name": "Hinges",
+      "materialCost": 2.22,
+      "carpenterHours": 1
+    },
+    {
+      "name": "Hasps and Staples",
+      "materialCost": 2.57,
+      "carpenterHours": 1
+    },
+    {
+      "name": "Internal Blocking",
+      "materialCost": 25,
+      "carpenterHours": 1
+    },
+    {
+      "name": "2\" x 4\" x 16'  Fir Lumber",
+      "materialCost": 0.31375,
+      "carpenterHours": 13
+    },
+    {
+      "name": "Hardware - Lot",
+      "materialCost": 15,
+      "carpenterHours": 1
+    },
+    {
+      "name": "1\" x 4\" x 16' - Poplar/Alder Finger Joint Per Length",
+      "materialCost": 0.96,
+      "carpenterHours": 1
+    },
+    {
+      "name": "3/4\" ACX Pine/Fir Plywood 4 x 8",
+      "materialCost": 28.43,
+      "carpenterHours": 14
+    },
+    {
+      "name": "3/8\" AC Fir Plywood 4x8",
+      "materialCost": 18.67,
+      "carpenterHours": 1
+    },
+    {
+      "name": "3/8\" CDX 4x8",
+      "materialCost": 12.34,
+      "carpenterHours": 1
+    },
+    {
+      "name": "Hinges",
+      "materialCost": 2.22,
+      "carpenterHours": 1
+    },
+    {
+      "name": "Hasps and Staples",
+      "materialCost": 2.57,
+      "carpenterHours": 1
+    },
+    {
+      "name": "Internal Blocking",
+      "materialCost": 25,
+      "carpenterHours": 1
+    },
+    {
+      "name": "2\" x 4\" x 16'  Fir Lumber",
+      "materialCost": 0.31375,
+      "carpenterHours": 1.5
+    },
+    {
+      "name": "Hardware - Lot",
+      "materialCost": 15,
+      "carpenterHours": 1
+    },
+    {
+      "name": "3/4\" ACX Pine/Fir Plywood 4 x 8",
+      "materialCost": 28.43,
+      "carpenterHours": 0.25
+    },
+    {
+      "name": "Hinges",
+      "materialCost": 2.22,
+      "carpenterHours": 1.75
+    },
+    {
+      "name": "Hasps and Staples",
+      "materialCost": 2.57,
+      "carpenterHours": 1
+    },
+    {
+      "name": "Sheet metal - 26ga - 4x10",
+      "materialCost": 17,
+      "carpenterHours": 1
+    },
+    {
+      "name": "Internal Blocking",
+      "materialCost": 25,
+      "carpenterHours": 1
+    },
+    {
+      "name": "2\" x 4\" x 16'  Fir Lumber",
+      "materialCost": 0.31375,
+      "carpenterHours": 10
+    },
+    {
+      "name": "Hardware - Lot",
+      "materialCost": 15,
+      "carpenterHours": 1
+    },
+    {
+      "name": "3/4\" ACX Pine/Fir Plywood 4 x 8",
+      "materialCost": 28.43,
+      "carpenterHours": 0.75
+    },
+    {
+      "name": "Hinges",
+      "materialCost": 2.22,
+      "carpenterHours": 10.75
+    },
+    {
+      "name": "Hasps and Staples",
+      "materialCost": 2.57,
+      "carpenterHours": 1
+    },
+    {
+      "name": "Sheet metal - 26ga - 4x10",
+      "materialCost": 17,
+      "carpenterHours": 1
+    },
+    {
+      "name": "Internal Blocking",
+      "materialCost": 25,
+      "carpenterHours": 1
+    }
+  ]
+}

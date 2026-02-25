@@ -1,0 +1,653 @@
+{
+  "standard": {
+    "type": "Standard Shows",
+    "destinations": [
+      "Anaheim, CA",
+      "Atlanta, GA",
+      "Atlantic City, NJ",
+      "Austin, TX",
+      "Baltimore, MD",
+      "Boston, MA",
+      "Charlotte, NC",
+      "Chicago, IL",
+      "Cincinnati, OH",
+      "Cleveland, OH",
+      "Columbus, OH",
+      "Dallas, TX",
+      "Denver, CO",
+      "Detroit, MI",
+      "Ft. Lauderdale, FL",
+      "Houston, TX",
+      "Indianapolis, IN",
+      "Jacksonville, FL",
+      "Kansas City, MO",
+      "Lakeland, FL",
+      "Las Vegas, NV",
+      "Long Beach, CA",
+      "Los Angeles, CA",
+      "Miami, FL",
+      "Milwaukee, WI",
+      "Minneapolis, MN",
+      "Nashville, TN",
+      "New Orleans, LA",
+      "New York, NY",
+      "Orlando, FL",
+      "Oshkosh, WI",
+      "Philadelphia, PA",
+      "Phoenix, AZ",
+      "Pittsburgh, PA",
+      "Portland, OR",
+      "Reno, CA",
+      "Richmond, VA",
+      "Sacramento, CA",
+      "Salt Lake City, UT",
+      "San Antonio, TX",
+      "San Diego, CA",
+      "San Francisco, CA",
+      "San Jose, CA",
+      "Seattle, WA",
+      "St. Louis, MO",
+      "Tampa, FL",
+      "Washington, DC"
+    ],
+    "origins": [
+      {
+        "name": "Atlanta (Loc510)",
+        "code": "Atlanta (Loc510)",
+        "rates": {
+          "Atlanta, GA": 255,
+          "Charlotte, NC": 1530,
+          "Miami, FL": 2550,
+          "Nashville, TN": 680,
+          "New Orleans, LA": 1700,
+          "Orlando, FL": 1700
+        }
+      },
+      {
+        "name": "Chicago, IL",
+        "code": "Chicago (Loc710)",
+        "rates": {
+          "Chicago, IL": 255,
+          "Cincinnati, OH": 850,
+          "Cleveland, OH": 1360,
+          "Columbus, OH": 765,
+          "Detroit, MI": 1020,
+          "Indianapolis, IN": 680,
+          "Kansas City, MO": 1700,
+          "Milwaukee, WI": 425,
+          "Minneapolis, MN": 1700,
+          "Oshkosh, WI": 680,
+          "Pittsburgh, PA": 1700,
+          "St. Louis, MO": 1020
+        }
+      },
+      {
+        "name": "Dallas (Loc420)",
+        "code": "Dallas (Loc420)",
+        "rates": {
+          "Austin, TX": 1360,
+          "Dallas, TX": 170,
+          "Houston, TX": 680,
+          "New Orleans, LA": 1360,
+          "San Antonio, TX": 1360
+        }
+      },
+      {
+        "name": "Las Vegas, NV",
+        "code": "Las Vegas (Loc110)",
+        "rates": {
+          "Anaheim, CA": 680,
+          "Denver, CO": 1530,
+          "Las Vegas, NV": 170,
+          "Long Beach, CA": 850,
+          "Los Angeles, CA": 850,
+          "Phoenix, AZ": 1360,
+          "Portland, OR": 3060,
+          "Reno, CA": 1020,
+          "Sacramento, CA": 1700,
+          "Salt Lake City, UT": 1360,
+          "San Diego, CA": 1020,
+          "San Francisco, CA": 2040,
+          "San Jose, CA": 2040,
+          "Seattle, WA": 3400
+        }
+      },
+      {
+        "name": "Garden Grove",
+        "code": "Los Angeles (Loc220)",
+        "rates": {
+          "Anaheim, CA": 170,
+          "Long Beach, CA": 255,
+          "Los Angeles, CA": 170,
+          "Phoenix, AZ": 1360,
+          "Sacramento, CA": 1700,
+          "San Diego, CA": 510
+        }
+      },
+      {
+        "name": "Minneapolis (Loc790)",
+        "code": "Minneapolis (Loc790)",
+        "rates": {
+          "Minneapolis, MN": 170
+        }
+      },
+      {
+        "name": "New Orleans (Loc530)",
+        "code": "New Orleans (Loc530)",
+        "rates": {
+          "New Orleans, LA": 170
+        }
+      },
+      {
+        "name": "Teterboro, NJ",
+        "code": "New York (Loc810)",
+        "rates": {
+          "Atlantic City, NJ": 425,
+          "Boston, MA": 1020,
+          "New York, NY": 255,
+          "Philadelphia, PA": 850,
+          "Pittsburgh, PA": 1190,
+          "Washington, DC": 1020
+        }
+      },
+      {
+        "name": "Orlando (Loc520)",
+        "code": "Orlando (Loc520)",
+        "rates": {
+          "Atlanta, GA": 1700,
+          "Ft. Lauderdale, FL": 765,
+          "Jacksonville, FL": 340,
+          "Lakeland, FL": 340,
+          "Miami, FL": 935,
+          "Orlando, FL": 212.5,
+          "Tampa, FL": 425
+        }
+      },
+      {
+        "name": "Phoenix, AZ",
+        "code": "Phoenix (Loc170)",
+        "rates": {
+          "Phoenix, AZ": 170
+        }
+      },
+      {
+        "name": "Chula Vista, CA",
+        "code": "Reno (Loc150)",
+        "rates": {
+          "Reno, CA": 170
+        }
+      },
+      {
+        "name": "Hayward, CA",
+        "code": "San Diego (Loc250)",
+        "rates": {
+          "San Diego, CA": 170
+        }
+      },
+      {
+        "name": "San Francisco (Loc241)",
+        "code": "San Francisco (Loc241)",
+        "rates": {
+          "Portland, OR": 2040,
+          "San Francisco, CA": 170,
+          "San Jose, CA": 340
+        }
+      },
+      {
+        "name": "Seattle (Loc610)",
+        "code": "Seattle (Loc610)",
+        "rates": {
+          "Portland, OR": 510,
+          "Seattle, WA": 170
+        }
+      },
+      {
+        "name": "Washington DC (Loc830)",
+        "code": "Washington DC (Loc830)",
+        "rates": {
+          "Baltimore, MD": 340,
+          "Charlotte, NC": 1360,
+          "New York, NY": 1020,
+          "Philadelphia, PA": 510,
+          "Pittsburgh, PA": 1020,
+          "Richmond, VA": 510,
+          "Washington, DC": 255
+        }
+      }
+    ]
+  },
+  "advance": {
+    "type": "Advance Shows",
+    "destinations": [
+      "Anaheim, CA",
+      "Atlanta, GA",
+      "Atlantic City, NJ",
+      "Austin, TX",
+      "Baltimore, MD",
+      "Boston, MA",
+      "Charlotte, NC",
+      "Chicago, IL",
+      "Cincinnati, OH",
+      "Cleveland, OH",
+      "Columbus, OH",
+      "Dallas, TX",
+      "Denver, CO",
+      "Detroit, MI",
+      "Ft. Lauderdale, FL",
+      "Houston, TX",
+      "Indianapolis, IN",
+      "Jacksonville, FL",
+      "Kansas City, MO",
+      "Lakeland, FL",
+      "Las Vegas, NV",
+      "Long Beach, CA",
+      "Los Angeles, CA",
+      "Miami, FL",
+      "Milwaukee, WI",
+      "Minneapolis, MN",
+      "Nashville, TN",
+      "New Orleans, LA",
+      "New York, NY",
+      "Orlando, FL",
+      "Oshkosh, WI",
+      "Philadelphia, PA",
+      "Phoenix, AZ",
+      "Pittsburgh, PA",
+      "Portland, OR",
+      "Reno, CA",
+      "Richmond, VA",
+      "Sacramento, CA",
+      "Salt Lake City, UT",
+      "San Antonio, TX",
+      "San Diego, CA",
+      "San Francisco, CA",
+      "San Jose, CA",
+      "Seattle, WA",
+      "St. Louis, MO",
+      "Tampa, FL",
+      "Washington, DC"
+    ],
+    "origins": [
+      {
+        "name": "Atlanta (Loc510)",
+        "code": "Atlanta (Loc510)",
+        "rates": {
+          "Atlanta, GA": 255,
+          "Charlotte, NC": 1530,
+          "Miami, FL": 2550,
+          "Nashville, TN": 680,
+          "New Orleans, LA": 1700,
+          "Orlando, FL": 1700
+        }
+      },
+      {
+        "name": "Chicago, IL",
+        "code": "Chicago (Loc710)",
+        "rates": {
+          "Chicago, IL": 255,
+          "Cincinnati, OH": 850,
+          "Cleveland, OH": 1360,
+          "Columbus, OH": 765,
+          "Detroit, MI": 1020,
+          "Indianapolis, IN": 680,
+          "Kansas City, MO": 1700,
+          "Milwaukee, WI": 425,
+          "Minneapolis, MN": 1700,
+          "Oshkosh, WI": 680,
+          "Pittsburgh, PA": 1700,
+          "St. Louis, MO": 1020
+        }
+      },
+      {
+        "name": "Dallas (Loc420)",
+        "code": "Dallas (Loc420)",
+        "rates": {
+          "Austin, TX": 1360,
+          "Dallas, TX": 170,
+          "Houston, TX": 680,
+          "New Orleans, LA": 1360,
+          "San Antonio, TX": 1360
+        }
+      },
+      {
+        "name": "Las Vegas, NV",
+        "code": "Las Vegas (Loc110)",
+        "rates": {
+          "Anaheim, CA": 680,
+          "Denver, CO": 1530,
+          "Las Vegas, NV": 170,
+          "Long Beach, CA": 850,
+          "Los Angeles, CA": 850,
+          "Phoenix, AZ": 1360,
+          "Portland, OR": 3060,
+          "Reno, CA": 1020,
+          "Sacramento, CA": 1700,
+          "Salt Lake City, UT": 1360,
+          "San Diego, CA": 1020,
+          "San Francisco, CA": 2040,
+          "San Jose, CA": 2040,
+          "Seattle, WA": 3400
+        }
+      },
+      {
+        "name": "Garden Grove",
+        "code": "Los Angeles (Loc220)",
+        "rates": {
+          "Anaheim, CA": 170,
+          "Long Beach, CA": 255,
+          "Los Angeles, CA": 170,
+          "Phoenix, AZ": 1360,
+          "Sacramento, CA": 1700,
+          "San Diego, CA": 510
+        }
+      },
+      {
+        "name": "Minneapolis (Loc790)",
+        "code": "Minneapolis (Loc790)",
+        "rates": {
+          "Minneapolis, MN": 170
+        }
+      },
+      {
+        "name": "New Orleans (Loc530)",
+        "code": "New Orleans (Loc530)",
+        "rates": {
+          "New Orleans, LA": 170
+        }
+      },
+      {
+        "name": "Teterboro, NJ",
+        "code": "New York (Loc810)",
+        "rates": {
+          "Atlantic City, NJ": 425,
+          "Boston, MA": 1020,
+          "New York, NY": 255,
+          "Philadelphia, PA": 850,
+          "Pittsburgh, PA": 1190,
+          "Washington, DC": 1020
+        }
+      },
+      {
+        "name": "Orlando (Loc520)",
+        "code": "Orlando (Loc520)",
+        "rates": {
+          "Atlanta, GA": 1700,
+          "Ft. Lauderdale, FL": 765,
+          "Jacksonville, FL": 340,
+          "Lakeland, FL": 340,
+          "Miami, FL": 935,
+          "Orlando, FL": 212.5,
+          "Tampa, FL": 425
+        }
+      },
+      {
+        "name": "Phoenix, AZ",
+        "code": "Phoenix (Loc170)",
+        "rates": {
+          "Phoenix, AZ": 170
+        }
+      },
+      {
+        "name": "Chula Vista, CA",
+        "code": "Reno (Loc150)",
+        "rates": {
+          "Reno, CA": 170
+        }
+      },
+      {
+        "name": "Hayward, CA",
+        "code": "San Diego (Loc250)",
+        "rates": {
+          "San Diego, CA": 170
+        }
+      },
+      {
+        "name": "San Francisco (Loc241)",
+        "code": "San Francisco (Loc241)",
+        "rates": {
+          "Portland, OR": 2040,
+          "San Francisco, CA": 170,
+          "San Jose, CA": 340
+        }
+      },
+      {
+        "name": "Seattle (Loc610)",
+        "code": "Seattle (Loc610)",
+        "rates": {
+          "Portland, OR": 510,
+          "Seattle, WA": 170
+        }
+      },
+      {
+        "name": "Washington DC (Loc830)",
+        "code": "Washington DC (Loc830)",
+        "rates": {
+          "Baltimore, MD": 340,
+          "Charlotte, NC": 1360,
+          "New York, NY": 1020,
+          "Philadelphia, PA": 510,
+          "Pittsburgh, PA": 1020,
+          "Richmond, VA": 510,
+          "Washington, DC": 255
+        }
+      }
+    ]
+  },
+  "direct": {
+    "type": "Direct Shows",
+    "destinations": [
+      "Anaheim, CA",
+      "Atlanta, GA",
+      "Atlantic City, NJ",
+      "Austin, TX",
+      "Baltimore, MD",
+      "Boston, MA",
+      "Charlotte, NC",
+      "Chicago, IL",
+      "Cincinnati, OH",
+      "Cleveland, OH",
+      "Columbus, OH",
+      "Dallas, TX",
+      "Denver, CO",
+      "Detroit, MI",
+      "Ft. Lauderdale, FL",
+      "Houston, TX",
+      "Indianapolis, IN",
+      "Jacksonville, FL",
+      "Kansas City, MO",
+      "Lakeland, FL",
+      "Las Vegas, NV",
+      "Long Beach, CA",
+      "Los Angeles, CA",
+      "Miami, FL",
+      "Milwaukee, WI",
+      "Minneapolis, MN",
+      "Nashville, TN",
+      "New Orleans, LA",
+      "New York, NY",
+      "Orlando, FL",
+      "Oshkosh, WI",
+      "Philadelphia, PA",
+      "Phoenix, AZ",
+      "Pittsburgh, PA",
+      "Portland, OR",
+      "Reno, CA",
+      "Richmond, VA",
+      "Sacramento, CA",
+      "Salt Lake City, UT",
+      "San Antonio, TX",
+      "San Diego, CA",
+      "San Francisco, CA",
+      "San Jose, CA",
+      "Seattle, WA",
+      "St. Louis, MO",
+      "Tampa, FL",
+      "Washington, DC"
+    ],
+    "origins": [
+      {
+        "name": "Atlanta (Loc510)",
+        "code": "Atlanta (Loc510)",
+        "rates": {
+          "Atlanta, GA": 765,
+          "Charlotte, NC": 2040,
+          "Miami, FL": 3060,
+          "Nashville, TN": 1190,
+          "New Orleans, LA": 2210,
+          "Orlando, FL": 2210
+        }
+      },
+      {
+        "name": "Chicago, IL",
+        "code": "Chicago (Loc710)",
+        "rates": {
+          "Chicago, IL": 1105,
+          "Cincinnati, OH": 1360,
+          "Cleveland, OH": 2210,
+          "Columbus, OH": 1615,
+          "Detroit, MI": 1870,
+          "Indianapolis, IN": 1530,
+          "Kansas City, MO": 2550,
+          "Milwaukee, WI": 935,
+          "Minneapolis, MN": 2210,
+          "Oshkosh, WI": 1190,
+          "Pittsburgh, PA": 2550,
+          "St. Louis, MO": 1870
+        }
+      },
+      {
+        "name": "Dallas (Loc420)",
+        "code": "Dallas (Loc420)",
+        "rates": {
+          "Austin, TX": 1870,
+          "Dallas, TX": 680,
+          "Houston, TX": 1190,
+          "New Orleans, LA": 1870,
+          "San Antonio, TX": 1870
+        }
+      },
+      {
+        "name": "Las Vegas, NV",
+        "code": "Las Vegas (Loc110)",
+        "rates": {
+          "Anaheim, CA": 1020,
+          "Denver, CO": 1870,
+          "Las Vegas, NV": 510,
+          "Long Beach, CA": 1190,
+          "Los Angeles, CA": 1190,
+          "Phoenix, AZ": 1700,
+          "Portland, OR": 3400,
+          "Reno, CA": 1360,
+          "Sacramento, CA": 2040,
+          "Salt Lake City, UT": 1700,
+          "San Diego, CA": 1360,
+          "San Francisco, CA": 2380,
+          "San Jose, CA": 2380,
+          "Seattle, WA": 3740
+        }
+      },
+      {
+        "name": "Garden Grove",
+        "code": "Los Angeles (Loc220)",
+        "rates": {
+          "Anaheim, CA": 510,
+          "Long Beach, CA": 595,
+          "Los Angeles, CA": 510,
+          "Phoenix, AZ": 1700,
+          "Sacramento, CA": 2040,
+          "San Diego, CA": 850
+        }
+      },
+      {
+        "name": "Minneapolis (Loc790)",
+        "code": "Minneapolis (Loc790)",
+        "rates": {
+          "Minneapolis, MN": 680
+        }
+      },
+      {
+        "name": "New Orleans (Loc530)",
+        "code": "New Orleans (Loc530)",
+        "rates": {
+          "New Orleans, LA": 680
+        }
+      },
+      {
+        "name": "Teterboro, NJ",
+        "code": "New York (Loc810)",
+        "rates": {
+          "Atlantic City, NJ": 1275,
+          "Boston, MA": 1870,
+          "New York, NY": 1105,
+          "Philadelphia, PA": 1700,
+          "Pittsburgh, PA": 2040,
+          "Washington, DC": 1870
+        }
+      },
+      {
+        "name": "Orlando (Loc520)",
+        "code": "Orlando (Loc520)",
+        "rates": {
+          "Atlanta, GA": 2210,
+          "Ft. Lauderdale, FL": 1275,
+          "Jacksonville, FL": 850,
+          "Lakeland, FL": 850,
+          "Miami, FL": 1445,
+          "Orlando, FL": 722.5,
+          "Tampa, FL": 935
+        }
+      },
+      {
+        "name": "Phoenix, AZ",
+        "code": "Phoenix (Loc170)",
+        "rates": {
+          "Phoenix, AZ": 510
+        }
+      },
+      {
+        "name": "Chula Vista, CA",
+        "code": "Reno (Loc150)",
+        "rates": {
+          "Reno, CA": 510
+        }
+      },
+      {
+        "name": "Hayward, CA",
+        "code": "San Diego (Loc250)",
+        "rates": {
+          "San Diego, CA": 510
+        }
+      },
+      {
+        "name": "San Francisco (Loc241)",
+        "code": "San Francisco (Loc241)",
+        "rates": {
+          "Portland, OR": 2380,
+          "San Francisco, CA": 510,
+          "San Jose, CA": 680
+        }
+      },
+      {
+        "name": "Seattle (Loc610)",
+        "code": "Seattle (Loc610)",
+        "rates": {
+          "Portland, OR": 850,
+          "Seattle, WA": 510
+        }
+      },
+      {
+        "name": "Washington DC (Loc830)",
+        "code": "Washington DC (Loc830)",
+        "rates": {
+          "Baltimore, MD": 1190,
+          "Charlotte, NC": 1870,
+          "New York, NY": 1870,
+          "Philadelphia, PA": 1360,
+          "Pittsburgh, PA": 1870,
+          "Richmond, VA": 1360,
+          "Washington, DC": 1105
+        }
+      }
+    ]
+  }
+}

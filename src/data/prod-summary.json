@@ -1,0 +1,57 @@
+{
+  "departments": [
+    "Design",
+    "PM",
+    "Detail",
+    "Foreman",
+    "Carpenter",
+    "GEM",
+    "CNC",
+    "Metal",
+    "Paint",
+    "Electrical",
+    "Graphics Mgr",
+    "Graphics",
+    "Warehouse"
+  ],
+  "costCategories": [
+    "Shop Materials",
+    "Graphics",
+    "Rush Buy-Outs",
+    "Production Labor",
+    "Design",
+    "Detail",
+    "PM",
+    "AM/Estimator",
+    "GEM",
+    "Rush Labor",
+    "Buy-Outs"
+  ],
+  "overtimeSchedules": [
+    {
+      "label": "29 Days",
+      "factor": 0.25
+    },
+    {
+      "label": "21 Days",
+      "factor": 0.5
+    },
+    {
+      "label": "14 Days",
+      "factor": 1.0
+    }
+  ],
+  "feeDefaults": {
+    "materialCostPercent": 0.025,
+    "creditCardFeePercent": 0.01,
+    "commissionPercent": 0.1,
+    "tAndE": 0
+  },
+  "departmentRates": {
+    "Design": 81.7,
+    "Detail": 46.77,
+    "PM": 72.25,
+    "AM": 60.1,
+    "Estimator": 67.5
+  }
+}

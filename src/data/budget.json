@@ -1,0 +1,390 @@
+{
+  "constructionItems": [
+    {
+      "item": "1",
+      "description": "Design & Development",
+      "detail": null,
+      "defaultCost": 0,
+      "defaultQty": 0,
+      "defaultMarkup": 1,
+      "taxCategory": null
+    },
+    {
+      "item": "2",
+      "description": "Hanging Signs",
+      "detail": "Three (3) 28ft x 28ft x 6ft high hanging signs each includes digitally printed interior and exterior tension fabric skins, aluminum tube frame, pick points for hanging from truss or from facility overhead.",
+      "defaultCost": 22000,
+      "defaultQty": 2,
+      "defaultMarkup": 1.7,
+      "taxCategory": null
+    },
+    {
+      "item": "3",
+      "description": "L Shaped Canopy",
+      "detail": "One (1) 36ft x 76ft x 12ft wide x 6 inch high \u201cL\u201d shaped canopy includes white tension fabric attached to custom aluminum frame with one (1) 64ft long x 2ft wide open area, assembly is  attached to storage room, decorative wall and hung from truss or from facility overhead.",
+      "defaultCost": 20000,
+      "defaultQty": 1,
+      "defaultMarkup": 1.7,
+      "taxCategory": null
+    },
+    {
+      "item": "4",
+      "description": "Canopy Header Signs",
+      "detail": "Two (2) 28ft wide x 4ft high x 4inch thick single sided SEG fabric signs with rear illuminated dimensional letters on front face. Signs are hung from \u201cL\u201d shaped canopy which is hanging from truss or from facility overhead.",
+      "defaultCost": 9000,
+      "defaultQty": 2,
+      "defaultMarkup": 1.7,
+      "taxCategory": "tax as floral"
+    },
+    {
+      "item": "5",
+      "description": "Storage Room Assembly",
+      "detail": "Aluminum panel system with white Sintra inserts, SEG digitally printed fabric exterior skin.                                                                One (1) 12ft x 12ft x 10ft high Storage room assembly incudes four (4) 27inch wide x 120inch high panels, Eleven (11) 39inch wide x 120inch high panels, one (1) 39inch wide x 120inch high door panel and corner support beans. One (1) SEG graphic wrap around entire storage room assembly with separate graphic door.",
+      "defaultCost": 28000,
+      "defaultQty": 1,
+      "defaultMarkup": 1.7,
+      "taxCategory": null
+    },
+    {
+      "item": "6",
+      "description": "Upper Video/Projection Wall",
+      "detail": "Aluminum panel system with white Sintra inserts, SEG digitally printed fabric exterior skin.   One (1) Upper wall assembly includes one (1) 27inch wide x 120inch high panel, three (3) 39inch wide x 120inch high panels with blocking for attachment of \u201cL\u201d shaped canopy, pick points for attachment of panel to truss or from facility overhead.",
+      "defaultCost": 4000,
+      "defaultQty": 1,
+      "defaultMarkup": 1.7,
+      "taxCategory": null
+    },
+    {
+      "item": "7",
+      "description": "Right Decorative Leg",
+      "detail": "Aluminum panel system with white Sintra inserts, SEG digitally printed fabric exterior skin.                                                                One (1) 12ft wide x 20ft high x 6inch thick assembly incudes 2ft solid end, 2ft open area with three (3) beam uprights, one (1) 15ft high x 4ft wide x 6inch deep double sides light box with SEG rear illuminated fabric graphics.",
+      "defaultCost": 16000,
+      "defaultQty": 1,
+      "defaultMarkup": 1.7,
+      "taxCategory": "tax as graphics"
+    },
+    {
+      "item": "8",
+      "description": "Conference Room Assembly",
+      "detail": "Aluminum panel system with white Sintra inserts, SEG digitally printed fabric exterior skin. One (1) 28ft long x 12ft wide x 10ft high conference room assembly incudes two (2) 24inch x 120inch high panels, two (2) 27inch wide x 120inch high panels, twenty (20) 39inch wide x 120inch high panels, two (2) 39inch wide x 120inch high door panels and corner support and cross beans for mounting LED track lighting. One (1) digitally printed SEG graphic wrap around entire conference room assembly with separate graphic doors.",
+      "defaultCost": 37000,
+      "defaultQty": 1,
+      "defaultMarkup": 1.7,
+      "taxCategory": null
+    },
+    {
+      "item": "9",
+      "description": "Double Sided Display Kiosks",
+      "detail": "Aluminum panel system, square aluminum tube,White fabric and SEG digitally printed rear illuminated fabric graphics. 3/4inch & 1/2inch plywood construction with laminated finish.                                                               Three (3) 17ft-6in long x 6ft wide x 10ft high kiosk assemblies each include the following:            One (1) 16ft wide x 6ft deep x 6inch high platform with laminated finish, to include recessed kick with LED lighting provided by client.                                                               One (1) 6ft wide x 10ft high x 4inch thick double sided panel assembly with one (1) 5ft wide x 6ft high LED light box with SEG graphic, one (1) angled shelf for client product display.                            Three (3) 40inch wide x 8ft high aluminum panel frames with cleats for mounting overlay product panels.                                              Ten (10) 8ft high x 2ft wide laminated plywood panels for mounting client product panels and cabinets.                                                         One (1) three post aluminum support structure. One (1) 6ft high x 4ft wide x 6inch thick double sided LED light box with two (2) SEG rear illuminated graphics with one (2) 1ft high x 3ft-6in wide x 3inch thick support base.                               One (1) 17ft-6in long x 6ft wide x 4inch thick tension fabric canopy with eight (8) puck lights. One (1) 6ft wide x 8in high overlay graphic digital print on Sintra, two (2) 5ft-6in wide x 8in high overlay graphics digital print on Sintra and one (1) 1ft 6inch wide x 8ft high double sided graphic blade digitally printed on Sintra.",
+      "defaultCost": 20000,
+      "defaultQty": 3,
+      "defaultMarkup": 1.7,
+      "taxCategory": null
+    },
+    {
+      "item": "10",
+      "description": "Single Sided Display Kiosk",
+      "detail": "Aluminum panel system, square aluminum tube,White fabric and SEG digitally printed rear illuminated fabric graphics. 3/4inch & 1/2inch plywood construction with laminated finish.                                                               One (1) 17ft-6in long x 6ft wide x 10ft high kiosk assemblies each include the following:            One (1) 16ft wide x 3ft-3in deep x 6inch high platform with laminated finish, to include recessed kick with LED lighting provided by client.                                                               One (1) 6ft wide x 10ft high x 4inch thick double  sided panel assembly with one (1) 5ft wide x 6ft high LED light box with SEG graphic, one (1) angled shelf for client product display.                            Three (3) 40inch wide x 8ft high aluminum panel frames with cleats for mounting overlay product panels.                                              Five(5) 8ft high x 2ft wide laminated plywood panels for mounting client product panels and cabinets.                                                         One (1) three post aluminum support structure. One (1) 6ft high x 4ft wide x 6inch thick single sided LED light box with one (1) SEG rear illuminated graphics with one (2) 1ft high x 3ft-6in wide x 3inch thick support base.                               One (1) 17ft-6in long x 6ft-3in wide x 4inch thick tension fabric canopy with four (4) puck lights. One (1) 6ft wide x 8in high overlay graphic digital print on Sintra, two (2) 5ft-6in wide x 8in high overlay graphics digital print on Sintra and one (1) 1ft 6inch wide x 8ft high double sided graphic blade digitally printed on Sintra.",
+      "defaultCost": 13500,
+      "defaultQty": 1,
+      "defaultMarkup": 1.7,
+      "taxCategory": "tax as graphics"
+    },
+    {
+      "item": "11",
+      "description": "Top Knobs Double Sided Kiosk",
+      "detail": "Aluminum panel system, square aluminum tube,White fabric and SEG digitally printed rear illuminated fabric graphics. 3/4inch & 1/2inch plywood construction with laminated finish.                                                               One (1) 21ft-6in long x 6ft wide x 10ft high kiosk assemblies each include the following:            One (1) 20ft wide x 6ft deep x 6inch high platform with laminated finish, to include recessed kick with LED lighting provided by client.                                                               One (1) 6ft wide x 10ft high x 4inch thick double sided panel assembly with one (1) 5ft wide x 6ft high LED light box with SEG graphic, one (1) angled shelf for client product display.                            Four (4) 40inch wide x 8ft high aluminum panel frames with cleats for mounting overlay product panels.                                                           Fourteen (14) 8ft high x 2ft wide laminated plywood panels for mounting client product panels and cabinets.                                                         One (1) three post aluminum support structure. One (1) 6ft high x 4ft wide x 6inch thick double sided LED light box with two (2) SEG rear illuminated graphics with one (2) 1ft high x 3ft-6in wide x 3inch thick support base.                               One (1) 21ft-6in long x 6ft wide x 4inch thick tension fabric canopy with ten (10) puck lights. One (1) 6ft wide x 8in high overlay graphic digital print on Sintra, two (2) 5ft-6in wide x 8in high overlay graphics digital print on Sintra and one (1) 1ft 6inch wide x 8ft high double sided graphic blade digitally printed on Sintra.",
+      "defaultCost": 40000,
+      "defaultQty": 1,
+      "defaultMarkup": 1.7,
+      "taxCategory": null
+    },
+    {
+      "item": "12",
+      "description": "Vanity Area",
+      "detail": "Aluminum panel system, square aluminum tube,White fabric and SEG digitally printed rear illuminated fabric graphics. 3/4inch & 1/2inch plywood construction with laminated finish.                                                               Three (3) 7ft long x 3ft deep x 8ft high Vanity assemblies each include the following:            One (1) 7ft wide x 3t deep x 6inch high platform with laminated finish, to include recessed kick with LED lighting provided by client.                                                                                     Two (2) 40inch wide x 8ft high aluminum panel frames with cleats for mounting overlay panels.                                              Two(2) 8ft high x 40ft wide laminated plywood panels for mounting client product panels and cabinets. Graphic content to be determined.",
+      "defaultCost": 15000,
+      "defaultQty": 1,
+      "defaultMarkup": 1.7,
+      "taxCategory": null
+    },
+    {
+      "item": "13",
+      "description": "Organizer Base",
+      "detail": "Clear and milk acrylic, 3/4inch ply with laminate and aluminum frame with painted finish.              One (1) 14ft long x 30in wide x 42in high organizer hardware unit with lighted base, client hardware installed in each of four (4) back to back areas, One (1) 12ft long x 8inch high double sided digitally printed Sintra header graphic.",
+      "defaultCost": 7000,
+      "defaultQty": 1,
+      "defaultMarkup": 1.7,
+      "taxCategory": null
+    },
+    {
+      "item": "13",
+      "description": "Large Island",
+      "detail": "One (1) client supplied counter modified to have open cut out areas to display client product.",
+      "defaultCost": 5000,
+      "defaultQty": 1,
+      "defaultMarkup": 1.7,
+      "taxCategory": null
+    },
+    {
+      "item": "14",
+      "description": "Audio and visual equipment",
+      "detail": null,
+      "defaultCost": 18000,
+      "defaultQty": 1,
+      "defaultMarkup": 1.5,
+      "taxCategory": "tax as AV"
+    },
+    {
+      "item": "15",
+      "description": "Furniture",
+      "detail": null,
+      "defaultCost": 6000,
+      "defaultQty": 1,
+      "defaultMarkup": 1.5,
+      "taxCategory": "tax as furniture"
+    },
+    {
+      "item": 16,
+      "description": "Shop Set Up",
+      "detail": null,
+      "defaultCost": 65,
+      "defaultQty": 120,
+      "defaultMarkup": 1.7,
+      "taxCategory": null
+    },
+    {
+      "item": 17,
+      "description": "Project Coordination / Detailing",
+      "detail": "Project management, CAD drawings, Graphic layout.",
+      "defaultCost": 65,
+      "defaultQty": 240,
+      "defaultMarkup": 1.7,
+      "taxCategory": null
+    },
+    {
+      "item": 18,
+      "description": "Packing, Crates, or Skids",
+      "detail": null,
+      "defaultCost": 1000,
+      "defaultQty": 23,
+      "defaultMarkup": 1.7,
+      "taxCategory": "tax as crating"
+    },
+    {
+      "item": 19,
+      "description": "Contingency and Miscellaneous",
+      "detail": null,
+      "defaultCost": 7500,
+      "defaultQty": 1,
+      "defaultMarkup": 1.7,
+      "taxCategory": null
+    }
+  ],
+  "fieldItems": [
+    {
+      "item": 19,
+      "description": "Transportation To/From Show",
+      "detail": null,
+      "defaultCost": 925,
+      "defaultQty": 2,
+      "defaultMarkup": 1.3,
+      "taxCategory": null
+    },
+    {
+      "item": 20,
+      "description": "Electrical",
+      "detail": null,
+      "defaultCost": 4450,
+      "defaultQty": 1,
+      "defaultMarkup": 1.3,
+      "taxCategory": null
+    },
+    {
+      "item": 21,
+      "description": "Rental Carpet and padding (listed above)",
+      "detail": null,
+      "defaultCost": 3600,
+      "defaultQty": 1,
+      "defaultMarkup": 1.3,
+      "taxCategory": "tax as carpet"
+    },
+    {
+      "item": 22,
+      "description": "Drayage (CWT) Booth Properties Only",
+      "detail": "Does not include client property.",
+      "defaultCost": 196,
+      "defaultQty": 30,
+      "defaultMarkup": 1.3,
+      "taxCategory": null
+    },
+    {
+      "item": 23,
+      "description": "Installation and Dismantle ($148.00 ST/$211.00)",
+      "detail": "96 hrs Installation (ST/ OT)/ 48hrs Dismantle (ST/ OT) I & D includes laying flooring and all other exhibit properties including client product displays.",
+      "defaultCost": 170,
+      "defaultQty": 144,
+      "defaultMarkup": 1.3,
+      "taxCategory": null
+    },
+    {
+      "item": 24,
+      "description": "Supervision",
+      "detail": "Supervise and Manage all labor and service items for installation and dismantle\nof exhibit",
+      "defaultCost": 9547.2,
+      "defaultQty": 1,
+      "defaultMarkup": 1,
+      "taxCategory": null
+    },
+    {
+      "item": 25,
+      "description": "Show-site materials",
+      "detail": null,
+      "defaultCost": 750,
+      "defaultQty": 1,
+      "defaultMarkup": 1.3,
+      "taxCategory": "tax as materials"
+    },
+    {
+      "item": 26,
+      "description": "Expenses",
+      "detail": null,
+      "defaultCost": 4100,
+      "defaultQty": 1,
+      "defaultMarkup": 1.3,
+      "taxCategory": null
+    }
+  ],
+  "sampleConstruction": [
+    {
+      "item": "01",
+      "description": "Design & Development",
+      "defaultQty": 1,
+      "defaultUnitCost": 4000
+    },
+    {
+      "item": "02",
+      "description": "Workstation",
+      "defaultQty": 4,
+      "defaultUnitCost": 6000
+    },
+    {
+      "item": "03",
+      "description": "Reception",
+      "defaultQty": 1,
+      "defaultUnitCost": 8000
+    },
+    {
+      "item": "04",
+      "description": "iCE Walls",
+      "defaultQty": 1,
+      "defaultUnitCost": 25000
+    },
+    {
+      "item": "05",
+      "description": "Hanging sign",
+      "defaultQty": 1,
+      "defaultUnitCost": 12000
+    },
+    {
+      "item": "06",
+      "description": "Tower",
+      "defaultQty": 1,
+      "defaultUnitCost": 15000
+    },
+    {
+      "item": "07",
+      "description": "Demo Area",
+      "defaultQty": 1,
+      "defaultUnitCost": 15000
+    },
+    {
+      "item": "11",
+      "description": "Graphics Allowance",
+      "defaultQty": 1,
+      "defaultUnitCost": 5000
+    },
+    {
+      "item": "12",
+      "description": "Project Coordination / Detailing",
+      "defaultQty": 1,
+      "defaultUnitCost": 6000
+    },
+    {
+      "item": "13",
+      "description": "Packing, Crates, or Skids",
+      "defaultQty": 1,
+      "defaultUnitCost": 6000
+    },
+    {
+      "item": "14",
+      "description": "Contingency and Miscellaneous",
+      "defaultQty": null,
+      "defaultUnitCost": 2400
+    }
+  ],
+  "sampleField": [
+    {
+      "item": "09",
+      "description": "Transportation To/From Show"
+    },
+    {
+      "item": "10",
+      "description": "Carpet and Padding (Sq. Yds)"
+    },
+    {
+      "item": "11",
+      "description": "Electrical"
+    },
+    {
+      "item": "12",
+      "description": "Plumbing"
+    },
+    {
+      "item": "13",
+      "description": "Drayage"
+    },
+    {
+      "item": "14",
+      "description": "Rental Furniture"
+    },
+    {
+      "item": "15",
+      "description": "Floral"
+    },
+    {
+      "item": "16",
+      "description": "Rigging"
+    },
+    {
+      "item": "17",
+      "description": "Installation and Dismantle"
+    },
+    {
+      "item": "18",
+      "description": "Audio Visual"
+    },
+    {
+      "item": "19",
+      "description": "Telephone / Internet"
+    },
+    {
+      "item": "26",
+      "description": "Show-site materials"
+    }
+  ],
+  "marginTargets": {
+    "program": 1,
+    "priority": 0.85,
+    "lobType": "SP",
+    "lob": {
+      "Construction": 0.47,
+      "Graphics": 0.49,
+      "Rentals": 0.65,
+      "P&P": 0.61,
+      "Logistics": 0.25,
+      "I & D": 0.45,
+      "Show Services": 0.21
+    }
+  }
+}
