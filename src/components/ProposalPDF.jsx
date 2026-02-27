@@ -266,7 +266,47 @@ const ProposalPDF = ({ estimate, settings }) => {
       <Page size="A4" style={styles.page}>
         <Text style={styles.sectionHeader}>DETAILED ESTIMATE</Text>
 
-        {/* Section A: Construction */}
+        {/* Worksheets (Parts) */}
+        {clientData.worksheets && clientData.worksheets.length > 0 && (
+          <>
+            {clientData.worksheets.map((worksheet, wsIndex) => (
+              <View key={wsIndex} style={{ marginBottom: 20 }}>
+                <Text style={styles.subtitle}>{worksheet.name}</Text>
+                {worksheet.description && (
+                  <Text style={{ fontSize: 10, color: '#666', marginBottom: 10 }}>{worksheet.description}</Text>
+                )}
+                <View style={styles.table}>
+                  <View style={styles.tableHeader}>
+                    <Text style={[styles.tableCol1, styles.tableHeaderText]}>Description</Text>
+                    <Text style={[styles.tableCol2, styles.tableHeaderText]}>Qty</Text>
+                    <Text style={[styles.tableCol3, styles.tableHeaderText]}>Unit Price</Text>
+                    <Text style={[styles.tableCol4, styles.tableHeaderText]}>Total</Text>
+                  </View>
+                  {worksheet.items.map((item, index) => (
+                    <View key={index} style={styles.tableRow}>
+                      <Text style={styles.tableCol1}>{item.description}</Text>
+                      <Text style={styles.tableCol2}>{item.qty}</Text>
+                      <Text style={styles.tableCol3}>{formatCurrency(item.sellPrice)}</Text>
+                      <Text style={styles.tableCol4}>{formatCurrency(item.totalSellPrice)}</Text>
+                    </View>
+                  ))}
+                </View>
+                <View style={styles.sectionTotal}>
+                  <Text style={styles.totalLabel}>{worksheet.name} Subtotal:</Text>
+                  <Text style={styles.totalValue}>{formatCurrency(worksheet.total)}</Text>
+                </View>
+              </View>
+            ))}
+            {clientData.partsConstructionTotal > 0 && (
+              <View style={styles.sectionTotal}>
+                <Text style={styles.totalLabel}>All Worksheets Total:</Text>
+                <Text style={styles.totalValue}>{formatCurrency(clientData.partsConstructionTotal)}</Text>
+              </View>
+            )}
+          </>
+        )}
+
+        {/* Section A: Construction (Budget Items) */}
         {clientData.budgetItems.length > 0 && (
           <>
             <Text style={styles.subtitle}>Section A: Construction Items</Text>

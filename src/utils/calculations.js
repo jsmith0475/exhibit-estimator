@@ -97,6 +97,37 @@ export function calcFreightCost(oneWayRate, trailerReq) {
   return (oneWayRate || 0) * (trailerReq || 1);
 }
 
+// Calculate totals for a single worksheet
+export function calcWorksheetTotals(worksheet, settings) {
+  const { laborCost, materialMarkup } = settings || {};
+  const laborRate = laborCost || 69.54;
+  const markup = materialMarkup || 1.59;
+
+  let totalSell = 0, totalCost = 0, totalHours = 0, totalWeight = 0, totalFootage = 0;
+  let gemHours = 0;
+
+  const parts = worksheet?.parts || [];
+  parts.forEach(part => {
+    const calc = calcPartCost(part, part.qty, laborRate, markup);
+    totalSell += calc.sellPrice;
+    totalCost += calc.totalCost;
+    totalHours += (part.fabHours || 0) * (part.qty || 0);
+    totalWeight += calc.weight;
+    totalFootage += calc.footage;
+    gemHours += (part.totalHandlLabor || 0) * (part.qty || 0);
+  });
+
+  return {
+    totalSell,
+    totalCost,
+    totalHours,
+    totalWeight,
+    totalFootage,
+    gemHours,
+    margin: totalSell > 0 ? (totalSell - totalCost) / totalSell : 0
+  };
+}
+
 // Production summary aggregation
 export function calcProductionSummary(modules, settings) {
   const { laborRate, laborCost, materialMarkup, buyOutsMarkup, productionDays } = settings;

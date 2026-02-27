@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Card, PageHeader, Stat, Button } from '../components/UI';
-import { formatCurrency, formatNumber, formatPercent, calcPartCost, calcGraphicSqFt, calcCrateCost } from '../utils/calculations';
+import { formatCurrency, formatNumber, formatPercent, calcWorksheetTotals, calcGraphicSqFt, calcCrateCost } from '../utils/calculations';
 import { FileText } from 'lucide-react';
 import { pdf } from '@react-pdf/renderer';
 import ProposalPDF from '../components/ProposalPDF';
@@ -22,29 +22,30 @@ export default function ProductionSummary({ estimate }) {
   const summary = useMemo(() => {
     const modules = [];
 
-    // Parts (Tabs 1-6)
-    const parts = estimate.parts || [];
-    let partsHours = 0, partsMaterial = 0, partsSell = 0, partsWeight = 0, partsGemHours = 0;
-    parts.forEach(p => {
-      const calc = calcPartCost(p, p.qty, laborCost, materialMarkup);
-      partsHours += (p.fabHours || 0) * (p.qty || 0);
-      partsGemHours += (p.totalHandlLabor || 0) * (p.qty || 0);
-      partsMaterial += calc.materialCost;
-      partsSell += calc.sellPrice;
-      partsWeight += calc.weight;
-    });
-    if (parts.length > 0) {
-      modules.push({
-        name: estimate.worksheetName || 'Worksheet 1',
-        hours: partsHours,
-        materialCost: partsMaterial,
-        laborCost: partsHours * laborCost,
-        sellPrice: partsSell,
-        weight: partsWeight,
-        gemHours: partsGemHours,
-        departmentHours: { GEM: partsGemHours, Carpenter: 0, Foreman: 0 },
+    // Process each worksheet
+    const worksheets = estimate.worksheets || [];
+    worksheets.forEach((ws, index) => {
+      if (!ws.parts || ws.parts.length === 0) return;
+
+      const totals = calcWorksheetTotals(ws, {
+        laborCost: laborCost,
+        materialMarkup: materialMarkup
       });
-    }
+
+      if (totals.totalSell > 0) {
+        modules.push({
+          name: ws.name || `Worksheet ${index + 1}`,
+          description: ws.description,
+          hours: totals.totalHours,
+          materialCost: totals.totalCost - (totals.totalHours * laborCost),
+          laborCost: totals.totalHours * laborCost,
+          sellPrice: totals.totalSell,
+          weight: totals.totalWeight,
+          gemHours: totals.gemHours,
+          departmentHours: { GEM: totals.gemHours, Carpenter: 0, Foreman: 0 },
+        });
+      }
+    });
 
     // Graphics
     const graphics = estimate.graphics || [];
@@ -98,103 +99,81 @@ export default function ProductionSummary({ estimate }) {
     // Aggregate
     let totalHours = 0, totalMaterial = 0, totalGraphics = 0, totalLabor = 0, totalSell = 0, totalWeight = 0;
     const deptHours = {};
-    modules.forEach(m => {
-      totalHours += m.hours || 0;
-      totalMaterial += m.materialCost || 0;
-      totalGraphics += m.graphicsCost || 0;
-      totalLabor += m.laborCost || 0;
-      totalSell += m.sellPrice || 0;
-      totalWeight += m.weight || 0;
-      if (m.departmentHours) {
-        Object.entries(m.departmentHours).forEach(([d, h]) => {
-          deptHours[d] = (deptHours[d] || 0) + h;
+    modules.forEach(mod => {
+      totalHours += mod.hours || 0;
+      totalMaterial += mod.materialCost || 0;
+      totalGraphics += mod.graphicsCost || 0;
+      totalLabor += mod.laborCost || 0;
+      totalSell += mod.sellPrice || 0;
+      totalWeight += mod.weight || 0;
+      if (mod.departmentHours) {
+        Object.entries(mod.departmentHours).forEach(([dept, hrs]) => {
+          deptHours[dept] = (deptHours[dept] || 0) + hrs;
         });
       }
     });
 
-    const totalProdCost = totalMaterial + totalGraphics + totalLabor;
-    const margin = totalSell > 0 ? (totalSell - totalProdCost) / totalSell : 0;
+    const totalCost = totalMaterial + totalGraphics + totalLabor;
+    const margin = totalSell > 0 ? (totalSell - totalCost) / totalSell : 0;
 
-    // Design/PM/Detail hours (percentage-based from Excel)
-    const designHrs = totalHours * 0.03;
-    const pmHrs = totalHours * 0.01;
-    const detailHrs = totalHours * 0.01;
-    const estimatorHrs = totalHours * 0.01;
+    const addFreight = estimate.settings?.includeFreight && estimate.freight;
+    const addCrates = crates.length > 0;
+    if (addFreight) {
+      const f = estimate.freight;
+      const routeTotal = ((f.oneWayRate || 0) * (f.trailerReq || 1) * (f.numShipments || 1)) + ((f.returnRate || 0) * (f.returnTrailerReq || 1) * (f.numReturns || 1));
+      totalSell += routeTotal;
+    }
 
-    const designCost = designHrs * (prodSummaryData.departmentRates.Design || 81.7);
-    const pmCost = pmHrs * (prodSummaryData.departmentRates.PM || 72.25);
-    const detailCost = detailHrs * (prodSummaryData.departmentRates.Detail || 46.77);
-    const estimatorCost = estimatorHrs * (prodSummaryData.departmentRates.Estimator || 67.5);
+    const ot = productionDays > 29 ? 0 : productionDays > 21 ? 0.25 : productionDays > 14 ? 0.5 : 1.0;
+    const otHours = totalHours * ot;
+    const dtHours = productionDays > 14 ? 0 : totalHours * 0.2;
+    const stCost = totalHours * laborCost;
+    const otCost = otHours * laborCost * 1.5;
+    const dtCost = dtHours * laborCost * 2.0;
 
-    const overhead = {
-      design: designCost,
-      pm: pmCost,
-      detail: detailCost,
-      estimator: estimatorCost,
-      total: designCost + pmCost + detailCost + estimatorCost,
-    };
-
-    const grandTotalCost = totalProdCost + overhead.total;
-    const grandTotalSell = totalSell + overhead.total * 1.5; // overhead markup
-    const grandMargin = grandTotalSell > 0 ? (grandTotalSell - grandTotalCost) / grandTotalSell : 0;
-
-    // Fees
-    const matCostFee = totalMaterial * 0.025;
-    const creditCardFee = grandTotalSell * 0.01;
-    const commission = grandTotalSell * 0.10;
-
-    // Overtime scenarios
-    const stRate = laborCost;
-    const otRate = stRate * 1.5;
-    const overtime = [
-      { label: '29 Days', factor: 0.25, hours: totalHours * 0.25, cost: totalHours * 0.25 * otRate },
-      { label: '21 Days', factor: 0.5, hours: totalHours * 0.5, cost: totalHours * 0.5 * otRate },
-      { label: '14 Days', factor: 1.0, hours: totalHours * 1.0, cost: totalHours * 1.0 * otRate },
-    ];
-
-    return {
-      modules, totalHours, totalMaterial, totalGraphics, totalLabor, totalProdCost,
-      totalSell, totalWeight, margin, deptHours, overhead, grandTotalCost, grandTotalSell,
-      grandMargin, matCostFee, creditCardFee, commission, overtime,
-    };
+    return { modules, totalHours, totalMaterial, totalGraphics, totalLabor, totalSell, totalWeight, margin, deptHours, otHours, dtHours, stCost, otCost, dtCost, totalCost };
   }, [estimate, laborCost, laborSellRate, materialMarkup, productionDays]);
 
-  async function handleGenerateProposal() {
-    const blob = await pdf(
-      <ProposalPDF estimate={estimate} settings={estimate.settings} />
-    ).toBlob();
+  const hasData = summary.modules.length > 0;
 
+  const handleDownloadPDF = async () => {
+    const doc = <ProposalPDF estimate={estimate} />;
+    const blob = await pdf(doc).toBlob();
     const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = generateProposalFilename(estimate);
-    link.click();
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = generateProposalFilename(estimate);
+    a.click();
     URL.revokeObjectURL(url);
-  }
+  };
 
   return (
     <div>
       <PageHeader
         title="Production Summary"
-        subtitle={`Auto-generated from all modules • ${estimate.settings?.productionCity || 'Chicago'} • ${productionDays} production days`}
-        actions={
-          <Button onClick={handleGenerateProposal}>
-            <FileText size={16} /> Generate Proposal
-          </Button>
-        }
+        subtitle="Comprehensive roll-up of all estimate modules"
       />
 
-      {/* Key Metrics */}
-      <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-6">
-        <Card><Stat label="Total Sell" value={formatCurrency(summary.grandTotalSell)} color="green" /></Card>
-        <Card><Stat label="Total Cost" value={formatCurrency(summary.grandTotalCost)} color="yellow" /></Card>
-        <Card><Stat label="Margin" value={formatPercent(summary.grandMargin)} color={summary.grandMargin > 0.3 ? 'green' : 'red'} /></Card>
-        <Card><Stat label="Total Hours" value={formatNumber(summary.totalHours, 1)} color="blue" /></Card>
-        <Card><Stat label="Total Weight" value={formatNumber(summary.totalWeight, 0) + ' lbs'} color="white" /></Card>
-        <Card><Stat label="Modules" value={summary.modules.length} color="blue" /></Card>
+      {/* Summary Stats */}
+      <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
+        <Card>
+          <Stat label="Total Sell" value={formatCurrency(summary.totalSell)} color="green" />
+        </Card>
+        <Card>
+          <Stat label="Total Cost" value={formatCurrency(summary.totalCost)} color="yellow" />
+        </Card>
+        <Card>
+          <Stat label="Margin" value={formatPercent(summary.margin)} color={summary.margin > 0.3 ? 'green' : 'red'} />
+        </Card>
+        <Card>
+          <Stat label="Total Hours" value={formatNumber(summary.totalHours, 0)} color="blue" />
+        </Card>
+        <Card>
+          <Stat label="Weight (lbs)" value={formatNumber(summary.totalWeight, 0)} color="white" />
+        </Card>
       </div>
 
-      {/* Module Breakdown */}
+      {/* Modules Table */}
       <Card title="Module Breakdown" className="mb-6">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
@@ -202,120 +181,116 @@ export default function ProductionSummary({ estimate }) {
               <tr className="border-b border-[#334155] text-xs text-slate-500 uppercase">
                 <th className="py-2 px-3 text-left">Module</th>
                 <th className="py-2 px-3 text-right">Hours</th>
-                <th className="py-2 px-3 text-right">Shop Material</th>
+                <th className="py-2 px-3 text-right">Materials</th>
                 <th className="py-2 px-3 text-right">Graphics</th>
-                <th className="py-2 px-3 text-right">Prod Labor</th>
-                <th className="py-2 px-3 text-right">Prod Cost</th>
+                <th className="py-2 px-3 text-right">Labor</th>
                 <th className="py-2 px-3 text-right">Sell Price</th>
                 <th className="py-2 px-3 text-right">Weight</th>
+                <th className="py-2 px-3 text-right">Margin</th>
               </tr>
             </thead>
             <tbody>
-              {summary.modules.map((m, i) => (
-                <tr key={i} className="border-b border-[#334155]/50 hover:bg-[#334155]/20">
-                  <td className="py-2 px-3 font-medium text-slate-200">{m.name}</td>
-                  <td className="py-2 px-3 text-right text-slate-300">{formatNumber(m.hours, 1)}</td>
-                  <td className="py-2 px-3 text-right text-slate-300">{formatCurrency(m.materialCost)}</td>
-                  <td className="py-2 px-3 text-right text-slate-300">{formatCurrency(m.graphicsCost || 0)}</td>
-                  <td className="py-2 px-3 text-right text-slate-300">{formatCurrency(m.laborCost)}</td>
-                  <td className="py-2 px-3 text-right text-yellow-400">{formatCurrency((m.materialCost || 0) + (m.graphicsCost || 0) + (m.laborCost || 0))}</td>
-                  <td className="py-2 px-3 text-right text-green-400 font-medium">{formatCurrency(m.sellPrice)}</td>
-                  <td className="py-2 px-3 text-right text-slate-400">{formatNumber(m.weight, 0)}</td>
-                </tr>
-              ))}
+              {summary.modules.map((mod, i) => {
+                const modCost = (mod.materialCost || 0) + (mod.graphicsCost || 0) + (mod.laborCost || 0);
+                const modMargin = mod.sellPrice > 0 ? (mod.sellPrice - modCost) / mod.sellPrice : 0;
+                return (
+                  <tr key={i} className="border-b border-[#334155]/50 hover:bg-[#334155]/20">
+                    <td className="py-2 px-3">
+                      <p className="text-slate-200">{mod.name}</p>
+                      {mod.description && <p className="text-xs text-slate-500">{mod.description}</p>}
+                    </td>
+                    <td className="py-2 px-3 text-right text-slate-300">{formatNumber(mod.hours, 0)}</td>
+                    <td className="py-2 px-3 text-right text-slate-300">{formatCurrency(mod.materialCost)}</td>
+                    <td className="py-2 px-3 text-right text-slate-300">{formatCurrency(mod.graphicsCost || 0)}</td>
+                    <td className="py-2 px-3 text-right text-slate-300">{formatCurrency(mod.laborCost)}</td>
+                    <td className="py-2 px-3 text-right text-green-400 font-medium">{formatCurrency(mod.sellPrice)}</td>
+                    <td className="py-2 px-3 text-right text-slate-300">{formatNumber(mod.weight, 0)}</td>
+                    <td className="py-2 px-3 text-right">
+                      <span className={modMargin > 0.3 ? 'text-green-400' : 'text-red-400'}>
+                        {formatPercent(modMargin)}
+                      </span>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
-            <tfoot>
-              <tr className="border-t-2 border-[#475569] font-semibold">
-                <td className="py-2 px-3 text-slate-400">Production Totals</td>
-                <td className="py-2 px-3 text-right text-slate-200">{formatNumber(summary.totalHours, 1)}</td>
-                <td className="py-2 px-3 text-right text-slate-200">{formatCurrency(summary.totalMaterial)}</td>
-                <td className="py-2 px-3 text-right text-slate-200">{formatCurrency(summary.totalGraphics)}</td>
-                <td className="py-2 px-3 text-right text-slate-200">{formatCurrency(summary.totalLabor)}</td>
-                <td className="py-2 px-3 text-right text-yellow-400">{formatCurrency(summary.totalProdCost)}</td>
-                <td className="py-2 px-3 text-right text-green-400">{formatCurrency(summary.totalSell)}</td>
-                <td className="py-2 px-3 text-right text-slate-200">{formatNumber(summary.totalWeight, 0)}</td>
-              </tr>
-            </tfoot>
+            {hasData && (
+              <tfoot>
+                <tr className="border-t-2 border-[#475569] font-semibold">
+                  <td className="py-2 px-3 text-slate-400">Grand Total</td>
+                  <td className="py-2 px-3 text-right text-slate-200">{formatNumber(summary.totalHours, 0)}</td>
+                  <td className="py-2 px-3 text-right text-slate-200">{formatCurrency(summary.totalMaterial)}</td>
+                  <td className="py-2 px-3 text-right text-slate-200">{formatCurrency(summary.totalGraphics)}</td>
+                  <td className="py-2 px-3 text-right text-slate-200">{formatCurrency(summary.totalLabor)}</td>
+                  <td className="py-2 px-3 text-right text-green-400">{formatCurrency(summary.totalSell)}</td>
+                  <td className="py-2 px-3 text-right text-slate-200">{formatNumber(summary.totalWeight, 0)}</td>
+                  <td className="py-2 px-3 text-right">
+                    <span className={summary.margin > 0.3 ? 'text-green-400' : 'text-red-400'}>
+                      {formatPercent(summary.margin)}
+                    </span>
+                  </td>
+                </tr>
+              </tfoot>
+            )}
           </table>
+          {!hasData && (
+            <div className="text-center py-12 text-slate-500">
+              <p>No data to display</p>
+              <p className="text-xs mt-1">Add parts, graphics, or crates to see the summary</p>
+            </div>
+          )}
         </div>
       </Card>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        {/* Overhead Costs */}
-        <Card title="Overhead / Management Costs">
-          <div className="space-y-3">
-            {[
-              { label: 'Design', cost: summary.overhead.design, rate: prodSummaryData.departmentRates.Design },
-              { label: 'Project Management', cost: summary.overhead.pm, rate: prodSummaryData.departmentRates.PM },
-              { label: 'Detail/CAD', cost: summary.overhead.detail, rate: prodSummaryData.departmentRates.Detail },
-              { label: 'Estimator', cost: summary.overhead.estimator, rate: prodSummaryData.departmentRates.Estimator },
-            ].map((item, i) => (
-              <div key={i} className="flex justify-between items-center py-1 border-b border-[#334155]/50">
-                <span className="text-sm text-slate-300">{item.label} <span className="text-xs text-slate-500">@ {formatCurrency(item.rate)}/hr</span></span>
-                <span className="text-sm font-medium text-slate-200">{formatCurrency(item.cost)}</span>
+      {/* Department Hours */}
+      {hasData && Object.keys(summary.deptHours).length > 0 && (
+        <Card title="Department Hours" className="mb-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {Object.entries(summary.deptHours).map(([dept, hrs]) => (
+              <div key={dept} className="bg-[#334155] rounded-lg p-3">
+                <p className="text-xs text-slate-500 uppercase mb-1">{dept}</p>
+                <p className="text-xl font-semibold text-slate-200">{formatNumber(hrs, 0)} hrs</p>
               </div>
             ))}
-            <div className="flex justify-between items-center pt-2 border-t border-[#475569] font-semibold">
-              <span className="text-slate-200">Total Overhead</span>
-              <span className="text-yellow-400">{formatCurrency(summary.overhead.total)}</span>
-            </div>
           </div>
         </Card>
+      )}
 
-        {/* Fees & Adjustments */}
-        <Card title="Fees & Adjustments">
-          <div className="space-y-3">
-            <div className="flex justify-between items-center py-1 border-b border-[#334155]/50">
-              <span className="text-sm text-slate-300">2.5% Material Cost</span>
-              <span className="text-sm text-slate-200">{formatCurrency(summary.matCostFee)}</span>
+      {/* Overtime Analysis */}
+      {hasData && productionDays < 30 && (
+        <Card title="Overtime Analysis" className="mb-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="bg-[#334155] rounded-lg p-4">
+              <p className="text-sm text-slate-400 mb-1">Straight Time</p>
+              <p className="text-lg text-slate-200">{formatNumber(summary.totalHours, 0)} hrs @ {formatCurrency(laborCost)}/hr</p>
+              <p className="text-xl font-semibold text-green-400">{formatCurrency(summary.stCost)}</p>
             </div>
-            <div className="flex justify-between items-center py-1 border-b border-[#334155]/50">
-              <span className="text-sm text-slate-300">1% Credit Card Fee</span>
-              <span className="text-sm text-slate-200">{formatCurrency(summary.creditCardFee)}</span>
-            </div>
-            <div className="flex justify-between items-center py-1 border-b border-[#334155]/50">
-              <span className="text-sm text-slate-300">10% Sales Commission</span>
-              <span className="text-sm text-slate-200">{formatCurrency(summary.commission)}</span>
-            </div>
-            <div className="flex justify-between items-center pt-2 border-t border-[#475569] font-semibold">
-              <span className="text-slate-200">Grand Total Cost</span>
-              <span className="text-yellow-400">{formatCurrency(summary.grandTotalCost)}</span>
-            </div>
-            <div className="flex justify-between items-center font-semibold">
-              <span className="text-slate-200">Grand Total Sell</span>
-              <span className="text-green-400">{formatCurrency(summary.grandTotalSell)}</span>
-            </div>
+            {summary.otHours > 0 && (
+              <div className="bg-[#334155] rounded-lg p-4">
+                <p className="text-sm text-slate-400 mb-1">Overtime (1.5x)</p>
+                <p className="text-lg text-slate-200">{formatNumber(summary.otHours, 0)} hrs @ {formatCurrency(laborCost * 1.5)}/hr</p>
+                <p className="text-xl font-semibold text-yellow-400">{formatCurrency(summary.otCost)}</p>
+              </div>
+            )}
+            {summary.dtHours > 0 && (
+              <div className="bg-[#334155] rounded-lg p-4">
+                <p className="text-sm text-slate-400 mb-1">Double Time (2x)</p>
+                <p className="text-lg text-slate-200">{formatNumber(summary.dtHours, 0)} hrs @ {formatCurrency(laborCost * 2)}/hr</p>
+                <p className="text-xl font-semibold text-red-400">{formatCurrency(summary.dtCost)}</p>
+              </div>
+            )}
           </div>
         </Card>
-      </div>
+      )}
 
-      {/* Overtime Scenarios */}
-      <Card title="Overtime Labor Scenarios">
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-[#334155] text-xs text-slate-500 uppercase">
-                <th className="py-2 px-3 text-left">Schedule</th>
-                <th className="py-2 px-3 text-right">OT Factor</th>
-                <th className="py-2 px-3 text-right">OT Hours</th>
-                <th className="py-2 px-3 text-right">OT Cost</th>
-                <th className="py-2 px-3 text-right">Total w/ OT</th>
-              </tr>
-            </thead>
-            <tbody>
-              {summary.overtime.map((ot, i) => (
-                <tr key={i} className="border-b border-[#334155]/50">
-                  <td className="py-2 px-3 text-slate-200">{ot.label} Production</td>
-                  <td className="py-2 px-3 text-right text-slate-300">{(ot.factor * 100)}%</td>
-                  <td className="py-2 px-3 text-right text-slate-300">{formatNumber(ot.hours, 1)}</td>
-                  <td className="py-2 px-3 text-right text-yellow-400">{formatCurrency(ot.cost)}</td>
-                  <td className="py-2 px-3 text-right text-red-400 font-medium">{formatCurrency(summary.grandTotalCost + ot.cost)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      {/* Actions */}
+      {hasData && (
+        <div className="flex justify-end gap-4">
+          <Button onClick={handleDownloadPDF} icon={FileText}>
+            Download Proposal PDF
+          </Button>
         </div>
-      </Card>
+      )}
     </div>
   );
 }

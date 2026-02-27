@@ -1,4 +1,4 @@
-import { calcCrateCost } from './calculations';
+import { calcCrateCost, calcWorksheetTotals } from './calculations';
 import controlPanel from '../data/control-panel.json';
 import prodSummaryData from '../data/prod-summary.json';
 
@@ -30,6 +30,35 @@ export const toClientView = (estimate, settings) => {
   const estSettings = settings || estimate.settings || {};
   const { markup = 0.5 } = estSettings;
   const markupMultiplier = 1 + markup;
+  const laborRateData = controlPanel.laborRates.find(r => r.city === (estSettings.productionCity || 'Chicago'));
+  const laborCost = laborRateData?.totalCost || 69.54;
+  const materialMarkup = estSettings.materialMarkup || 1.59;
+
+  // Transform worksheets (parts)
+  const clientWorksheets = [];
+  let totalPartsConstruction = 0;
+
+  const worksheets = estimate.worksheets || [];
+  worksheets.forEach((ws, index) => {
+    if (!ws.parts || ws.parts.length === 0) return;
+
+    const totals = calcWorksheetTotals(ws, { laborCost, materialMarkup });
+    const worksheetItems = ws.parts.map(part => ({
+      description: part.description,
+      qty: part.qty || 0,
+      sellPrice: part.eachPrice || 0,
+      totalSellPrice: (part.eachPrice || 0) * (part.qty || 0)
+    }));
+
+    clientWorksheets.push({
+      name: ws.name || `Worksheet ${index + 1}`,
+      description: ws.description,
+      items: worksheetItems,
+      total: totals.totalSell
+    });
+
+    totalPartsConstruction += totals.totalSell;
+  });
 
   // Transform budget items (construction)
   const clientBudgetItems = estimate.budgetItems?.map(item => ({
@@ -91,19 +120,21 @@ export const toClientView = (estimate, settings) => {
     estimator: estSettings.estimator,
     ae: estSettings.ae,
     date: new Date(),
+    worksheets: clientWorksheets,
     budgetItems: clientBudgetItems,
     fieldItems: clientFieldItems,
     graphics: clientGraphics,
     crates: clientCrates,
     overhead: overheadSellPrice,
     freight: freightSellPrice,
-    constructionTotal,
+    partsConstructionTotal: totalPartsConstruction,
+    constructionTotal: constructionTotal + totalPartsConstruction,
     fieldServicesTotal,
     graphicsTotal,
     cratesTotal,
     overheadTotal: overheadSellPrice,
     freightTotal: freightSellPrice,
-    grandTotal: constructionTotal + fieldServicesTotal + graphicsTotal + cratesTotal + overheadSellPrice + freightSellPrice
+    grandTotal: constructionTotal + totalPartsConstruction + fieldServicesTotal + graphicsTotal + cratesTotal + overheadSellPrice + freightSellPrice
   };
 };
 

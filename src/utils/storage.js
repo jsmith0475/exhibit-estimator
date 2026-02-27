@@ -16,17 +16,61 @@ function checkSupabaseConfig() {
   return true;
 }
 
+function migrateEstimateToWorksheets(estimate) {
+  // If already has worksheets array, no migration needed
+  if (estimate.worksheets && Array.isArray(estimate.worksheets)) {
+    return estimate;
+  }
+
+  // Migrate old format to new format
+  const migrated = { ...estimate };
+
+  // Create worksheets array with old data in first worksheet
+  migrated.worksheets = [];
+
+  // If has old parts array, create first worksheet with it
+  if (estimate.parts && estimate.parts.length > 0) {
+    migrated.worksheets.push({
+      id: 'ws-1',
+      name: estimate.worksheetName || 'Worksheet 1',
+      description: estimate.worksheetDescription || '',
+      parts: estimate.parts
+    });
+  }
+
+  // Create default 6 worksheets (Excel's Tab 1-6)
+  while (migrated.worksheets.length < 6) {
+    const num = migrated.worksheets.length + 1;
+    migrated.worksheets.push({
+      id: `ws-${num}`,
+      name: `Worksheet ${num}`,
+      description: '',
+      parts: []
+    });
+  }
+
+  // Remove old fields
+  delete migrated.parts;
+  delete migrated.worksheetName;
+  delete migrated.worksheetDescription;
+
+  return migrated;
+}
+
 export async function saveEstimate(estimate, getToken) {
+  // Apply migration before saving
+  const migratedEstimate = migrateEstimateToWorksheets(estimate);
+
   if (!checkSupabaseConfig() || !getToken) {
     const estimates = getAllEstimatesLocal();
-    const idx = estimates.findIndex(e => e.id === estimate.id);
+    const idx = estimates.findIndex(e => e.id === migratedEstimate.id);
     if (idx >= 0) {
-      estimates[idx] = { ...estimate, updatedAt: new Date().toISOString() };
+      estimates[idx] = { ...migratedEstimate, updatedAt: new Date().toISOString() };
     } else {
-      estimates.push({ ...estimate, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() });
+      estimates.push({ ...migratedEstimate, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() });
     }
     localStorage.setItem(STORAGE_KEY, JSON.stringify(estimates));
-    return estimate;
+    return migratedEstimate;
   }
 
   try {
@@ -41,14 +85,14 @@ export async function saveEstimate(estimate, getToken) {
 
     const estimateData = {
       user_id: userId,
-      client_name: estimate.clientName || null,
-      show_name: estimate.showName || null,
-      data: estimate,
+      client_name: migratedEstimate.clientName || null,
+      show_name: migratedEstimate.showName || null,
+      data: migratedEstimate,
       updated_at: new Date().toISOString()
     };
 
-    if (estimate.id && estimate.id.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i)) {
-      estimateData.id = estimate.id;
+    if (migratedEstimate.id && migratedEstimate.id.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i)) {
+      estimateData.id = migratedEstimate.id;
     }
 
     const { data, error } = await supabase
@@ -62,7 +106,7 @@ export async function saveEstimate(estimate, getToken) {
       throw error;
     }
 
-    return { ...estimate, id: data.id };
+    return { ...migratedEstimate, id: data.id };
   } catch (error) {
     alert('Save failed: ' + (error?.message || JSON.stringify(error)));
     console.error('Error saving estimate:', error);
@@ -72,7 +116,7 @@ export async function saveEstimate(estimate, getToken) {
 
 export async function getAllEstimates(getToken) {
   if (!checkSupabaseConfig() || !getToken) {
-    return getAllEstimatesLocal();
+    return getAllEstimatesLocal().map(migrateEstimateToWorksheets);
   }
 
   try {
@@ -84,21 +128,25 @@ export async function getAllEstimates(getToken) {
 
     if (error) throw error;
 
-    return data.map(row => ({
-      ...row.data,
-      id: row.id,
-      createdAt: row.created_at,
-      updatedAt: row.updated_at
-    }));
+    return data.map(row => {
+      const migrated = migrateEstimateToWorksheets(row.data);
+      return {
+        ...migrated,
+        id: row.id,
+        createdAt: row.created_at,
+        updatedAt: row.updated_at
+      };
+    });
   } catch (error) {
     console.error('Error loading estimates:', error);
-    return getAllEstimatesLocal();
+    return getAllEstimatesLocal().map(migrateEstimateToWorksheets);
   }
 }
 
 export async function getEstimate(id, getToken) {
   if (!checkSupabaseConfig() || !getToken) {
-    return getAllEstimatesLocal().find(e => e.id === id);
+    const estimate = getAllEstimatesLocal().find(e => e.id === id);
+    return estimate ? migrateEstimateToWorksheets(estimate) : null;
   }
 
   try {
@@ -111,8 +159,9 @@ export async function getEstimate(id, getToken) {
 
     if (error) throw error;
 
+    const migrated = migrateEstimateToWorksheets(data.data);
     return {
-      ...data.data,
+      ...migrated,
       id: data.id,
       createdAt: data.created_at,
       updatedAt: data.updated_at

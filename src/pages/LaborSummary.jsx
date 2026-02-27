@@ -18,27 +18,35 @@ export default function LaborSummary({ estimate }) {
   const laborData = useMemo(() => {
     const modules = [];
 
-    // Parts worksheet
-    const parts = estimate.parts || [];
-    const partsDept = {};
-    TRADES.forEach(t => partsDept[t] = 0);
-    parts.forEach(p => {
-      const qty = p.qty || 0;
-      partsDept.GEM += (p.totalHandlLabor || 0) * qty;
-      // Fab hours go to GEM for panel-based parts
-      if (p.category?.includes('Cor-Lite') || p.category?.includes('Melamine') || p.category?.includes('Hard Wall')) {
-        partsDept.GEM += (p.fabHours || 0) * qty;
-      } else if (p.category?.includes('AGAM') || p.category?.includes('Metal')) {
-        partsDept.Metal += (p.fabHours || 0) * qty;
-      } else if (p.category?.includes('plywood') || p.category?.includes('Counter') || p.category?.includes('Custom')) {
-        partsDept.Carpenter += (p.fabHours || 0) * qty;
-      } else {
-        partsDept.GEM += (p.fabHours || 0) * qty;
-      }
+    // Process each worksheet
+    const worksheets = estimate.worksheets || [];
+    worksheets.forEach((ws, index) => {
+      if (!ws.parts || ws.parts.length === 0) return;
+
+      const partsDept = {};
+      TRADES.forEach(t => partsDept[t] = 0);
+
+      ws.parts.forEach(p => {
+        const qty = p.qty || 0;
+        partsDept.GEM += (p.totalHandlLabor || 0) * qty;
+        // Fab hours go to appropriate department based on category
+        if (p.category?.includes('Cor-Lite') || p.category?.includes('Melamine') || p.category?.includes('Hard Wall')) {
+          partsDept.GEM += (p.fabHours || 0) * qty;
+        } else if (p.category?.includes('AGAM') || p.category?.includes('Metal')) {
+          partsDept.Metal += (p.fabHours || 0) * qty;
+        } else if (p.category?.includes('plywood') || p.category?.includes('Counter') || p.category?.includes('Custom')) {
+          partsDept.Carpenter += (p.fabHours || 0) * qty;
+        } else {
+          partsDept.GEM += (p.fabHours || 0) * qty;
+        }
+      });
+
+      modules.push({
+        name: ws.name || `Worksheet ${index + 1}`,
+        description: ws.description,
+        hours: partsDept
+      });
     });
-    if (parts.length > 0) {
-      modules.push({ name: estimate.worksheetName || 'Worksheet 1', hours: partsDept });
-    }
 
     // Graphics - no production labor hours (outsourced print)
     if ((estimate.graphics || []).length > 0) {
@@ -105,7 +113,10 @@ export default function LaborSummary({ estimate }) {
                 const modTotal = TRADES.reduce((s, t) => s + (m.hours[t] || 0), 0);
                 return (
                   <tr key={i} className="border-b border-[#334155]/50 hover:bg-[#334155]/20">
-                    <td className="py-2 px-3 font-medium text-slate-200">{m.name}</td>
+                    <td className="py-2 px-3">
+                      <p className="font-medium text-slate-200">{m.name}</p>
+                      {m.description && <p className="text-xs text-slate-500">{m.description}</p>}
+                    </td>
                     {TRADES.map(t => (
                       <td key={t} className="py-2 px-3 text-right text-slate-300">
                         {(m.hours[t] || 0) > 0 ? formatNumber(m.hours[t], 1) : '—'}
@@ -118,7 +129,7 @@ export default function LaborSummary({ estimate }) {
             </tbody>
             <tfoot>
               <tr className="border-t-2 border-[#475569] font-semibold">
-                <td className="py-2 px-3 text-slate-200">Totals</td>
+                <td className="py-2 px-3 text-slate-200">Grand Total</td>
                 {TRADES.map(t => (
                   <td key={t} className="py-2 px-3 text-right text-slate-200">
                     {laborData.totals[t] > 0 ? formatNumber(laborData.totals[t], 1) : '—'}
