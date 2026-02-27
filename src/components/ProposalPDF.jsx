@@ -1,6 +1,7 @@
 import React from 'react';
 import { Document, Page, Text, View, StyleSheet, Font } from '@react-pdf/renderer';
 import { toClientView, formatProposalDate, getBoothDimensions, formatCurrency } from '../utils/pdfHelpers';
+import { calculateMilestones } from '../utils/milestoneCalculator';
 import controlPanel from '../data/control-panel.json';
 
 const boothSizes = controlPanel.boothSizes;
@@ -464,8 +465,89 @@ const ProposalPDF = ({ estimate, settings }) => {
           <Text style={styles.grandTotalValue}>{formatCurrency(clientData.grandTotal)}</Text>
         </View>
 
+        {/* Multi-Year Pricing if enabled */}
+        {estimate.settings?.multiYear?.enabled && (
+          <View style={{ marginTop: 20 }}>
+            <Text style={styles.subtitle}>Multi-Year Pricing Options</Text>
+            <View style={styles.table}>
+              <View style={styles.tableHeader}>
+                <Text style={[styles.tableCol1, styles.tableHeaderText]}>Year</Text>
+                <Text style={[styles.tableCol2, styles.tableHeaderText]}>Base Price</Text>
+                <Text style={[styles.tableCol3, styles.tableHeaderText]}>Discount</Text>
+                <Text style={[styles.tableCol4, styles.tableHeaderText]}>Final Price</Text>
+              </View>
+              {[0, 1, 2].map((yearIndex) => {
+                const discount = estimate.settings?.multiYear?.discounts?.[yearIndex] || 0;
+                const basePrice = clientData.grandTotal;
+                const finalPrice = basePrice * (1 - discount / 100);
+                return (
+                  <View key={yearIndex} style={styles.tableRow}>
+                    <Text style={styles.tableCol1}>Year {yearIndex + 1}</Text>
+                    <Text style={styles.tableCol2}>{formatCurrency(basePrice)}</Text>
+                    <Text style={styles.tableCol3}>{discount}%</Text>
+                    <Text style={styles.tableCol4}>{formatCurrency(finalPrice)}</Text>
+                  </View>
+                );
+              })}
+            </View>
+            <View style={styles.sectionTotal}>
+              <Text style={styles.totalLabel}>3-Year Total Investment:</Text>
+              <Text style={styles.totalValue}>
+                {formatCurrency(
+                  [0, 1, 2].reduce((acc, i) => {
+                    const discount = estimate.settings?.multiYear?.discounts?.[i] || 0;
+                    return acc + (clientData.grandTotal * (1 - discount / 100));
+                  }, 0)
+                )}
+              </Text>
+            </View>
+          </View>
+        )}
+
         <Text style={styles.pageNumber}>Page 5</Text>
       </Page>
+
+      {/* SCHEDULE PAGE - if show dates are provided */}
+      {estimate.showOpenDate && (
+        <Page size="A4" style={styles.page}>
+          <Text style={styles.sectionHeader}>SCHEDULE OF ACTIVITIES</Text>
+
+          <View style={styles.table}>
+            <View style={styles.tableHeader}>
+              <Text style={[styles.tableCol1, styles.tableHeaderText]}>Milestone</Text>
+              <Text style={[styles.tableCol2, styles.tableHeaderText]}>Date</Text>
+              <Text style={[styles.tableCol3, styles.tableHeaderText]}>Days from Show</Text>
+              <Text style={[styles.tableCol4, styles.tableHeaderText]}>Description</Text>
+            </View>
+            {calculateMilestones(
+              estimate.showOpenDate,
+              estimate.showCloseDate,
+              estimate.settings?.productionDays
+            ).map((milestone, index) => (
+              <View key={index} style={styles.tableRow}>
+                <Text style={styles.tableCol1}>{milestone.name}</Text>
+                <Text style={styles.tableCol2}>{milestone.dateString}</Text>
+                <Text style={styles.tableCol3}>
+                  {milestone.daysFromOpen === 0
+                    ? 'Show Day'
+                    : milestone.daysFromOpen > 0
+                    ? `+${milestone.daysFromOpen} days`
+                    : `${milestone.daysFromOpen} days`}
+                </Text>
+                <Text style={styles.tableCol4}>{milestone.description}</Text>
+              </View>
+            ))}
+          </View>
+
+          <View style={{ marginTop: 20 }}>
+            <Text style={styles.text}>• All dates are calculated based on show open date</Text>
+            <Text style={styles.text}>• Production lead time: {estimate.settings?.productionDays || 30} days</Text>
+            <Text style={styles.text}>• Schedule subject to change based on client approval timing</Text>
+          </View>
+
+          <Text style={styles.pageNumber}>Page 6</Text>
+        </Page>
+      )}
 
       {/* PAGE 6 - TERMS */}
       <Page size="A4" style={styles.page}>
@@ -515,7 +597,7 @@ const ProposalPDF = ({ estimate, settings }) => {
           </View>
         </View>
 
-        <Text style={styles.pageNumber}>Page 6</Text>
+        <Text style={styles.pageNumber}>Page {estimate.showOpenDate ? 7 : 6}</Text>
         <Text style={styles.footer}>© 2026 - Confidential Proposal</Text>
       </Page>
     </Document>

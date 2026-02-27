@@ -1,19 +1,22 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@clerk/clerk-react';
-import { Plus, FileDown, FileUp, Trash2, Clock, DollarSign, FileText } from 'lucide-react';
+import { Plus, FileDown, FileUp, Trash2, Clock, DollarSign, FileText, Calendar, ChevronDown, ChevronUp } from 'lucide-react';
 import { Card, Button, PageHeader, Stat, Badge, Input } from '../components/UI';
 import { getAllEstimates, deleteEstimate, exportEstimate, importEstimate, saveEstimate } from '../utils/storage';
 import { formatCurrency, generateId } from '../utils/calculations';
 import { PDFDownloadLink, pdf } from '@react-pdf/renderer';
 import ProposalPDF from '../components/ProposalPDF';
 import { generateProposalFilename } from '../utils/pdfHelpers';
+import { calculateMilestones, getMilestoneStatus } from '../utils/milestoneCalculator';
 
 export default function Dashboard({ estimate, setEstimate }) {
   const navigate = useNavigate();
   const { getToken } = useAuth();
   const [estimates, setEstimates] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [showDetailsExpanded, setShowDetailsExpanded] = useState(false);
+  const [scheduleExpanded, setScheduleExpanded] = useState(false);
 
   useEffect(() => {
     loadEstimates();
@@ -44,6 +47,8 @@ export default function Dashboard({ estimate, setEstimate }) {
       graphics: [],
       crates: [],
       freight: {},
+      showOpenDate: '',
+      showCloseDate: '',
       settings: {
         productionCity: 'Chicago',
         boothType: 'Purchase',
@@ -52,6 +57,11 @@ export default function Dashboard({ estimate, setEstimate }) {
         materialMarkup: 1.59,
         buyOutsMarkup: 3.14,
         productionDays: 30,
+        multiYear: {
+          enabled: false,
+          years: 3,
+          discounts: [0, 5, 10]
+        }
       },
     };
     setEstimate(newEst);
@@ -149,6 +159,120 @@ export default function Dashboard({ estimate, setEstimate }) {
           />
         </Card>
       </div>
+
+      {/* Show Details */}
+      {estimate && (
+        <Card
+          title={
+            <div className="flex items-center justify-between">
+              <span>Show Details</span>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowDetailsExpanded(!showDetailsExpanded)}
+              >
+                {showDetailsExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+              </Button>
+            </div>
+          }
+          className="mb-6"
+        >
+          {showDetailsExpanded && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-slate-400 mb-1">Show Open Date</label>
+                <Input
+                  type="date"
+                  value={estimate.showOpenDate || ''}
+                  onChange={async (e) => {
+                    const updated = { ...estimate, showOpenDate: e.target.value };
+                    setEstimate(updated);
+                    await saveEstimate(updated, getToken);
+                  }}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-400 mb-1">Show Close Date</label>
+                <Input
+                  type="date"
+                  value={estimate.showCloseDate || ''}
+                  onChange={async (e) => {
+                    const updated = { ...estimate, showCloseDate: e.target.value };
+                    setEstimate(updated);
+                    await saveEstimate(updated, getToken);
+                  }}
+                />
+              </div>
+            </div>
+          )}
+        </Card>
+      )}
+
+      {/* Schedule of Activities */}
+      {estimate?.showOpenDate && (
+        <Card
+          title={
+            <div className="flex items-center justify-between">
+              <span>Schedule of Activities</span>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setScheduleExpanded(!scheduleExpanded)}
+              >
+                {scheduleExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+              </Button>
+            </div>
+          }
+          className="mb-6"
+        >
+          {scheduleExpanded && (
+            <div className="space-y-3">
+              {calculateMilestones(
+                estimate.showOpenDate,
+                estimate.showCloseDate,
+                estimate.settings?.productionDays
+              ).map((milestone, index) => {
+                const status = getMilestoneStatus(milestone);
+                return (
+                  <div
+                    key={index}
+                    className={`flex items-center justify-between p-3 rounded-lg border ${
+                      milestone.isToday
+                        ? 'border-blue-500 bg-blue-600/10'
+                        : milestone.isPast
+                        ? 'border-slate-600 bg-slate-800/50'
+                        : 'border-slate-700 bg-slate-800/20'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <Calendar
+                        size={16}
+                        className={`${
+                          milestone.isToday
+                            ? 'text-blue-400'
+                            : milestone.isPast
+                            ? 'text-slate-500'
+                            : 'text-slate-400'
+                        }`}
+                      />
+                      <div>
+                        <div className="font-medium text-slate-200">{milestone.name}</div>
+                        <div className="text-xs text-slate-500">{milestone.description}</div>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-sm text-slate-300">{milestone.dateString}</div>
+                      <Badge color={status.color} size="sm">
+                        {status.label}
+                      </Badge>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </Card>
+      )}
 
       {/* Estimates list */}
       <Card title="Saved Estimates">

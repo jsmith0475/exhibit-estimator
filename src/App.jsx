@@ -83,7 +83,7 @@ export default function App() {
                   <Route path="/estimating" element={<DetailedEstimating estimate={estimate} setEstimate={setEstimate} />} />
                   <Route path="/graphics" element={<GraphicsCalculator estimate={estimate} setEstimate={setEstimate} />} />
                   <Route path="/crates" element={<CratesShipping estimate={estimate} setEstimate={setEstimate} />} />
-                  <Route path="/production" element={<ProductionSummary estimate={estimate} />} />
+                  <Route path="/production" element={<ProductionSummary estimate={estimate} setEstimate={setEstimate} />} />
                   <Route path="/labor" element={<LaborSummary estimate={estimate} />} />
                   <Route path="/freight" element={<FreightCalculator estimate={estimate} setEstimate={setEstimate} />} />
                   <Route path="/settings" element={<ControlPanelPage estimate={estimate} setEstimate={setEstimate} />} />

@@ -1,14 +1,19 @@
-import { useMemo } from 'react';
-import { Card, PageHeader, Stat, Button } from '../components/UI';
+import { useMemo, useState } from 'react';
+import { Card, PageHeader, Stat, Button, Input } from '../components/UI';
 import { formatCurrency, formatNumber, formatPercent, calcWorksheetTotals, calcGraphicSqFt, calcCrateCost } from '../utils/calculations';
-import { FileText } from 'lucide-react';
+import { FileText, ChevronDown, ChevronUp } from 'lucide-react';
 import { pdf } from '@react-pdf/renderer';
 import ProposalPDF from '../components/ProposalPDF';
 import { generateProposalFilename } from '../utils/pdfHelpers';
+import { saveEstimate } from '../utils/storage';
+import { useAuth } from '@clerk/clerk-react';
 import controlPanel from '../data/control-panel.json';
 import prodSummaryData from '../data/prod-summary.json';
 
-export default function ProductionSummary({ estimate }) {
+export default function ProductionSummary({ estimate, setEstimate }) {
+  const { getToken } = useAuth();
+  const [multiYearExpanded, setMultiYearExpanded] = useState(false);
+
   if (!estimate) {
     return <div className="text-center py-20"><p className="text-slate-400">Please create or select an estimate from the Dashboard first.</p></div>;
   }
@@ -280,6 +285,140 @@ export default function ProductionSummary({ estimate }) {
               </div>
             )}
           </div>
+        </Card>
+      )}
+
+      {/* Multi-Year Pricing */}
+      {hasData && (
+        <Card
+          title={
+            <div className="flex items-center justify-between">
+              <span>Multi-Year Pricing</span>
+              <div className="flex items-center gap-4">
+                <label className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    checked={estimate.settings?.multiYear?.enabled || false}
+                    onChange={async (e) => {
+                      const updated = {
+                        ...estimate,
+                        settings: {
+                          ...estimate.settings,
+                          multiYear: {
+                            ...estimate.settings?.multiYear,
+                            enabled: e.target.checked
+                          }
+                        }
+                      };
+                      setEstimate(updated);
+                      await saveEstimate(updated, getToken);
+                    }}
+                    className="w-4 h-4 bg-slate-700 border-slate-600 rounded text-blue-500 focus:ring-blue-500 focus:ring-offset-slate-800"
+                  />
+                  <span className="text-sm text-slate-300">Enable Multi-Year</span>
+                </label>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setMultiYearExpanded(!multiYearExpanded)}
+                >
+                  {multiYearExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                </Button>
+              </div>
+            </div>
+          }
+          className="mb-6"
+        >
+          {(estimate.settings?.multiYear?.enabled || multiYearExpanded) && (
+            <>
+              {estimate.settings?.multiYear?.enabled && (
+                <div className="mb-4 grid grid-cols-3 gap-4">
+                  {[0, 1, 2].map((yearIndex) => (
+                    <div key={yearIndex} className="flex items-center gap-2">
+                      <label className="text-sm text-slate-400 whitespace-nowrap">
+                        Year {yearIndex + 1} Discount:
+                      </label>
+                      <Input
+                        type="number"
+                        value={estimate.settings?.multiYear?.discounts?.[yearIndex] || 0}
+                        onChange={async (e) => {
+                          const discounts = [...(estimate.settings?.multiYear?.discounts || [0, 5, 10])];
+                          discounts[yearIndex] = parseFloat(e.target.value) || 0;
+                          const updated = {
+                            ...estimate,
+                            settings: {
+                              ...estimate.settings,
+                              multiYear: {
+                                ...estimate.settings?.multiYear,
+                                discounts
+                              }
+                            }
+                          };
+                          setEstimate(updated);
+                          await saveEstimate(updated, getToken);
+                        }}
+                        className="w-20"
+                        min="0"
+                        max="100"
+                        step="1"
+                      />
+                      <span className="text-sm text-slate-500">%</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div className="overflow-x-auto">
+                <table className="w-full">
+                  <thead>
+                    <tr className="border-b border-[#475569]">
+                      <th className="text-left py-2 px-3 text-xs font-medium text-slate-500 uppercase">Year</th>
+                      <th className="text-right py-2 px-3 text-xs font-medium text-slate-500 uppercase">Base Price</th>
+                      <th className="text-right py-2 px-3 text-xs font-medium text-slate-500 uppercase">Discount</th>
+                      <th className="text-right py-2 px-3 text-xs font-medium text-slate-500 uppercase">Final Price</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[0, 1, 2].map((yearIndex) => {
+                      const discount = estimate.settings?.multiYear?.discounts?.[yearIndex] || 0;
+                      const basePrice = summary.totalSell;
+                      const finalPrice = basePrice * (1 - discount / 100);
+                      return (
+                        <tr key={yearIndex} className="border-b border-[#334155]">
+                          <td className="py-2 px-3 text-slate-300">Year {yearIndex + 1}</td>
+                          <td className="py-2 px-3 text-right text-slate-300">{formatCurrency(basePrice)}</td>
+                          <td className="py-2 px-3 text-right text-slate-400">{discount}%</td>
+                          <td className="py-2 px-3 text-right text-green-400 font-medium">{formatCurrency(finalPrice)}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                  <tfoot>
+                    <tr className="border-t-2 border-[#475569] font-semibold">
+                      <td className="py-2 px-3 text-slate-400">3-Year Total</td>
+                      <td className="py-2 px-3 text-right text-slate-300">{formatCurrency(summary.totalSell * 3)}</td>
+                      <td className="py-2 px-3 text-right text-slate-400">
+                        {formatCurrency(
+                          [0, 1, 2].reduce((acc, i) => {
+                            const discount = estimate.settings?.multiYear?.discounts?.[i] || 0;
+                            return acc + (summary.totalSell * discount / 100);
+                          }, 0)
+                        )}
+                      </td>
+                      <td className="py-2 px-3 text-right text-green-400">
+                        {formatCurrency(
+                          [0, 1, 2].reduce((acc, i) => {
+                            const discount = estimate.settings?.multiYear?.discounts?.[i] || 0;
+                            return acc + (summary.totalSell * (1 - discount / 100));
+                          }, 0)
+                        )}
+                      </td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </>
+          )}
         </Card>
       )}
 

@@ -87,6 +87,8 @@ export async function saveEstimate(estimate, getToken) {
       user_id: userId,
       client_name: migratedEstimate.clientName || null,
       show_name: migratedEstimate.showName || null,
+      show_open_date: migratedEstimate.showOpenDate || null,
+      show_close_date: migratedEstimate.showCloseDate || null,
       data: migratedEstimate,
       updated_at: new Date().toISOString()
     };
