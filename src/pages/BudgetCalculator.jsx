@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { useAuth } from '@clerk/clerk-react';
 import { Card, Input, Select, Button, PageHeader, Stat, Table } from '../components/UI';
 import { formatCurrency, formatPercent, calcBudgetLineItem, calcBudgetPerSqFt } from '../utils/calculations';
 import { saveEstimate } from '../utils/storage';
@@ -6,6 +7,7 @@ import budgetData from '../data/budget.json';
 import controlPanel from '../data/control-panel.json';
 
 export default function BudgetCalculator({ estimate, setEstimate }) {
+  const { getToken } = useAuth();
   if (!estimate) {
     return (
       <div className="text-center py-20">
@@ -43,7 +45,7 @@ export default function BudgetCalculator({ estimate, setEstimate }) {
   function updateEstimate(updates) {
     const updated = { ...estimate, ...updates };
     setEstimate(updated);
-    saveEstimate(updated);
+    saveEstimate(updated, getToken);
   }
 
   function updateItem(idx, field, value) {

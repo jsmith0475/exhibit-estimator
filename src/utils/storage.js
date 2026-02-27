@@ -1,35 +1,143 @@
 /**
- * Local storage utilities for saving/loading estimates.
+ * Storage utilities for saving/loading estimates via Supabase.
+ * Falls back to localStorage if Supabase is not configured.
  */
+
+import { supabaseWithAuth } from '../lib/supabase';
 
 const STORAGE_KEY = 'exhibit-estimator-data';
 const SETTINGS_KEY = 'exhibit-estimator-settings';
 
-export function saveEstimate(estimate) {
-  const estimates = getAllEstimates();
-  const idx = estimates.findIndex(e => e.id === estimate.id);
-  if (idx >= 0) {
-    estimates[idx] = { ...estimate, updatedAt: new Date().toISOString() };
-  } else {
-    estimates.push({ ...estimate, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() });
+function checkSupabaseConfig() {
+  if (!import.meta.env.VITE_SUPABASE_URL || !import.meta.env.VITE_SUPABASE_ANON_KEY) {
+    console.warn('Supabase not configured. Using localStorage fallback.');
+    return false;
   }
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(estimates));
-  return estimate;
+  return true;
 }
 
-export function getAllEstimates() {
+export async function saveEstimate(estimate, getToken) {
+  if (!checkSupabaseConfig() || !getToken) {
+    const estimates = getAllEstimatesLocal();
+    const idx = estimates.findIndex(e => e.id === estimate.id);
+    if (idx >= 0) {
+      estimates[idx] = { ...estimate, updatedAt: new Date().toISOString() };
+    } else {
+      estimates.push({ ...estimate, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() });
+    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(estimates));
+    return estimate;
+  }
+
+  try {
+    const supabase = await supabaseWithAuth(getToken);
+    const { userId } = await getToken();
+
+    const estimateData = {
+      user_id: userId,
+      client_name: estimate.clientName || null,
+      show_name: estimate.showName || null,
+      data: estimate,
+      updated_at: new Date().toISOString()
+    };
+
+    if (estimate.id && estimate.id.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i)) {
+      estimateData.id = estimate.id;
+    }
+
+    const { data, error } = await supabase
+      .from('estimates')
+      .upsert(estimateData, { onConflict: 'id' })
+      .select()
+      .single();
+
+    if (error) throw error;
+
+    return { ...estimate, id: data.id };
+  } catch (error) {
+    console.error('Error saving estimate:', error);
+    throw error;
+  }
+}
+
+export async function getAllEstimates(getToken) {
+  if (!checkSupabaseConfig() || !getToken) {
+    return getAllEstimatesLocal();
+  }
+
+  try {
+    const supabase = await supabaseWithAuth(getToken);
+    const { data, error } = await supabase
+      .from('estimates')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+
+    return data.map(row => ({
+      ...row.data,
+      id: row.id,
+      createdAt: row.created_at,
+      updatedAt: row.updated_at
+    }));
+  } catch (error) {
+    console.error('Error loading estimates:', error);
+    return getAllEstimatesLocal();
+  }
+}
+
+export async function getEstimate(id, getToken) {
+  if (!checkSupabaseConfig() || !getToken) {
+    return getAllEstimatesLocal().find(e => e.id === id);
+  }
+
+  try {
+    const supabase = await supabaseWithAuth(getToken);
+    const { data, error } = await supabase
+      .from('estimates')
+      .select('*')
+      .eq('id', id)
+      .single();
+
+    if (error) throw error;
+
+    return {
+      ...data.data,
+      id: data.id,
+      createdAt: data.created_at,
+      updatedAt: data.updated_at
+    };
+  } catch (error) {
+    console.error('Error loading estimate:', error);
+    return null;
+  }
+}
+
+export async function deleteEstimate(id, getToken) {
+  if (!checkSupabaseConfig() || !getToken) {
+    const estimates = getAllEstimatesLocal().filter(e => e.id !== id);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(estimates));
+    return;
+  }
+
+  try {
+    const supabase = await supabaseWithAuth(getToken);
+    const { error } = await supabase
+      .from('estimates')
+      .delete()
+      .eq('id', id);
+
+    if (error) throw error;
+  } catch (error) {
+    console.error('Error deleting estimate:', error);
+    throw error;
+  }
+}
+
+function getAllEstimatesLocal() {
   try {
     return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
   } catch { return []; }
-}
-
-export function getEstimate(id) {
-  return getAllEstimates().find(e => e.id === id);
-}
-
-export function deleteEstimate(id) {
-  const estimates = getAllEstimates().filter(e => e.id !== id);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(estimates));
 }
 
 export function exportEstimate(estimate) {

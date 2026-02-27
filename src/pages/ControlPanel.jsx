@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useAuth } from '@clerk/clerk-react';
 import { Save } from 'lucide-react';
 import { Card, Input, Select, Button, PageHeader, Stat } from '../components/UI';
 import { formatCurrency, formatPercent, formatNumber } from '../utils/calculations';
@@ -6,6 +7,7 @@ import { saveEstimate } from '../utils/storage';
 import controlPanel from '../data/control-panel.json';
 
 export default function ControlPanelPage({ estimate, setEstimate }) {
+  const { getToken } = useAuth();
   if (!estimate) {
     return <div className="text-center py-20"><p className="text-slate-400">Please create or select an estimate from the Dashboard first.</p></div>;
   }
@@ -18,7 +20,7 @@ export default function ControlPanelPage({ estimate, setEstimate }) {
       settings: { ...settings, [key]: value },
     };
     setEstimate(updated);
-    saveEstimate(updated);
+    saveEstimate(updated, getToken);
   }
 
   const selectedCity = controlPanel.laborRates.find(r => r.city === (settings.productionCity || 'Chicago'));

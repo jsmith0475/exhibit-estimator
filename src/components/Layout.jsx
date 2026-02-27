@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { UserButton } from '@clerk/clerk-react';
 import {
   Home, Calculator, Wrench, Image, Package, FileText, Users, Truck, Settings,
   Menu, X, ChevronRight
@@ -27,14 +28,26 @@ export default function Layout({ children, estimate, onEstimateChange }) {
       <aside className={`${sidebarOpen ? 'w-64' : 'w-16'} bg-[#1e293b] border-r border-[#334155] flex flex-col transition-all duration-200 no-print`}>
         <div className="p-4 flex items-center justify-between border-b border-[#334155]">
           {sidebarOpen && (
-            <div>
+            <div className="flex-1">
               <h1 className="text-lg font-bold text-blue-400">Exhibit</h1>
               <p className="text-xs text-slate-400">Estimator Pro</p>
             </div>
           )}
-          <button onClick={() => setSidebarOpen(!sidebarOpen)} className="p-1 hover:bg-[#334155] rounded">
-            {sidebarOpen ? <X size={18} /> : <Menu size={18} />}
-          </button>
+          <div className="flex items-center gap-2">
+            <UserButton
+              appearance={{
+                elements: {
+                  avatarBox: 'w-8 h-8',
+                  userButtonPopoverCard: 'bg-gray-800 border-gray-700',
+                  userButtonPopoverText: 'text-gray-300',
+                  userButtonPopoverActionButton: 'text-gray-300 hover:text-white hover:bg-gray-700',
+                }
+              }}
+            />
+            <button onClick={() => setSidebarOpen(!sidebarOpen)} className="p-1 hover:bg-[#334155] rounded">
+              {sidebarOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
         </div>
 
         <nav className="flex-1 py-2 overflow-y-auto">

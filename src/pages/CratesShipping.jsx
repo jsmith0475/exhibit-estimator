@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { useAuth } from '@clerk/clerk-react';
 import { Plus, Trash2 } from 'lucide-react';
 import { Card, Input, Select, Button, PageHeader, Stat } from '../components/UI';
 import { formatCurrency, formatNumber, calcCrateCost, generateId } from '../utils/calculations';
@@ -7,6 +8,7 @@ import cratesData from '../data/crates.json';
 import controlPanel from '../data/control-panel.json';
 
 export default function CratesShipping({ estimate, setEstimate }) {
+  const { getToken } = useAuth();
   if (!estimate) {
     return <div className="text-center py-20"><p className="text-slate-400">Please create or select an estimate from the Dashboard first.</p></div>;
   }
@@ -21,7 +23,7 @@ export default function CratesShipping({ estimate, setEstimate }) {
     setItems(newItems);
     const updated = { ...estimate, crates: newItems };
     setEstimate(updated);
-    saveEstimate(updated);
+    saveEstimate(updated, getToken);
   }
 
   function addFromTemplate(template) {

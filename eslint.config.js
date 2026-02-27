@@ -1,0 +1,50 @@
+export default [
+  {
+    ignores: ['dist', 'build', 'node_modules', '.git'],
+  },
+  {
+    files: ['**/*.{js,jsx}'],
+    languageOptions: {
+      ecmaVersion: 2020,
+      sourceType: 'module',
+      parserOptions: {
+        ecmaFeatures: {
+          jsx: true,
+        },
+      },
+      globals: {
+        document: 'readonly',
+        window: 'readonly',
+        console: 'readonly',
+        setTimeout: 'readonly',
+        clearTimeout: 'readonly',
+        setInterval: 'readonly',
+        clearInterval: 'readonly',
+        Promise: 'readonly',
+        URL: 'readonly',
+        crypto: 'readonly',
+        FileReader: 'readonly',
+        Blob: 'readonly',
+        localStorage: 'readonly',
+        confirm: 'readonly',
+        alert: 'readonly',
+      },
+    },
+    rules: {
+      'no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^React$' }],
+      'no-undef': 'error',
+      'no-console': 'off',
+      'no-const-assign': 'error',
+      'no-dupe-keys': 'error',
+      'no-duplicate-case': 'error',
+      'no-empty': 'warn',
+      'no-extra-semi': 'warn',
+      'no-func-assign': 'error',
+      'no-unreachable': 'warn',
+      'valid-typeof': 'error',
+      'eqeqeq': ['warn', 'smart'],
+      'curly': ['warn', 'multi-line'],
+      'dot-notation': 'warn',
+    },
+  },
+];

@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '@clerk/clerk-react';
 import { Plus, FileDown, FileUp, Trash2, Clock, DollarSign } from 'lucide-react';
 import { Card, Button, PageHeader, Stat, Badge, Input } from '../components/UI';
 import { getAllEstimates, deleteEstimate, exportEstimate, importEstimate, saveEstimate } from '../utils/storage';
@@ -7,9 +8,28 @@ import { formatCurrency, generateId } from '../utils/calculations';
 
 export default function Dashboard({ estimate, setEstimate }) {
   const navigate = useNavigate();
-  const [estimates, setEstimates] = useState(getAllEstimates());
+  const { getToken } = useAuth();
+  const [estimates, setEstimates] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  function createNew() {
+  useEffect(() => {
+    loadEstimates();
+  }, []);
+
+  async function loadEstimates() {
+    setLoading(true);
+    try {
+      const data = await getAllEstimates(getToken);
+      setEstimates(data);
+    } catch (error) {
+      console.error('Error loading estimates:', error);
+      setEstimates([]);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function createNew() {
     const newEst = {
       id: generateId(),
       clientName: '',
@@ -32,8 +52,8 @@ export default function Dashboard({ estimate, setEstimate }) {
       },
     };
     setEstimate(newEst);
-    saveEstimate(newEst);
-    setEstimates(getAllEstimates());
+    await saveEstimate(newEst, getToken);
+    await loadEstimates();
     navigate('/budget');
   }
 
@@ -42,10 +62,10 @@ export default function Dashboard({ estimate, setEstimate }) {
     navigate('/budget');
   }
 
-  function handleDelete(id) {
+  async function handleDelete(id) {
     if (confirm('Delete this estimate?')) {
-      deleteEstimate(id);
-      setEstimates(getAllEstimates());
+      await deleteEstimate(id, getToken);
+      await loadEstimates();
       if (estimate?.id === id) setEstimate(null);
     }
   }

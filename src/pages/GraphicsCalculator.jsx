@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { useAuth } from '@clerk/clerk-react';
 import { Plus, Trash2 } from 'lucide-react';
 import { Card, Input, Select, Button, PageHeader, Stat } from '../components/UI';
 import { formatCurrency, formatNumber, calcGraphicSqFt, generateId } from '../utils/calculations';
@@ -17,6 +18,7 @@ const rushTierLabels = [
 ];
 
 export default function GraphicsCalculator({ estimate, setEstimate }) {
+  const { getToken } = useAuth();
   if (!estimate) {
     return <div className="text-center py-20"><p className="text-slate-400">Please create or select an estimate from the Dashboard first.</p></div>;
   }
@@ -28,7 +30,7 @@ export default function GraphicsCalculator({ estimate, setEstimate }) {
     setItems(newItems);
     const updated = { ...estimate, graphics: newItems, graphicsRushTier: rushTier };
     setEstimate(updated);
-    saveEstimate(updated);
+    saveEstimate(updated, getToken);
   }
 
   function addItem() {
@@ -96,7 +98,7 @@ export default function GraphicsCalculator({ estimate, setEstimate }) {
               setRushTier(e.target.value);
               const updated = { ...estimate, graphicsRushTier: e.target.value };
               setEstimate(updated);
-              saveEstimate(updated);
+              saveEstimate(updated, getToken);
             }}
             options={rushTierLabels.map(t => ({ value: t.key, label: t.label }))}
           />

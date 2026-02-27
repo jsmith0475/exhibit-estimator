@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { useAuth } from '@clerk/clerk-react';
 import { Plus, Trash2, Search } from 'lucide-react';
 import { Card, Input, Select, Button, PageHeader, Stat } from '../components/UI';
 import { formatCurrency, formatNumber, calcPartCost } from '../utils/calculations';
@@ -7,6 +8,7 @@ import partsCatalog from '../data/parts-catalog.json';
 import controlPanel from '../data/control-panel.json';
 
 export default function DetailedEstimating({ estimate, setEstimate }) {
+  const { getToken } = useAuth();
   if (!estimate) {
     return <div className="text-center py-20"><p className="text-slate-400">Please create or select an estimate from the Dashboard first.</p></div>;
   }
@@ -43,7 +45,7 @@ export default function DetailedEstimating({ estimate, setEstimate }) {
     setSelectedParts(newParts);
     const updated = { ...estimate, parts: newParts };
     setEstimate(updated);
-    saveEstimate(updated);
+    saveEstimate(updated, getToken);
   }
 
   function updatePartQty(idx, qty) {
@@ -52,7 +54,7 @@ export default function DetailedEstimating({ estimate, setEstimate }) {
     setSelectedParts(newParts);
     const updated = { ...estimate, parts: newParts };
     setEstimate(updated);
-    saveEstimate(updated);
+    saveEstimate(updated, getToken);
   }
 
   function removePart(idx) {
@@ -60,7 +62,7 @@ export default function DetailedEstimating({ estimate, setEstimate }) {
     setSelectedParts(newParts);
     const updated = { ...estimate, parts: newParts };
     setEstimate(updated);
-    saveEstimate(updated);
+    saveEstimate(updated, getToken);
   }
 
   const totals = useMemo(() => {
@@ -87,15 +89,15 @@ export default function DetailedEstimating({ estimate, setEstimate }) {
       <Card className="mb-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <Input label="Worksheet Name" value={worksheetName}
-            onChange={e => { setWorksheetName(e.target.value); saveEstimate({ ...estimate, worksheetName: e.target.value }); }} />
+            onChange={e => { setWorksheetName(e.target.value); saveEstimate({ ...estimate, worksheetName: e.target.value }, getToken); }} />
           <Input label="Description" value={worksheetDesc}
-            onChange={e => { setWorksheetDesc(e.target.value); saveEstimate({ ...estimate, worksheetDescription: e.target.value }); }} />
+            onChange={e => { setWorksheetDesc(e.target.value); saveEstimate({ ...estimate, worksheetDescription: e.target.value }, getToken); }} />
           <Select label="Booth Type" value={estimate.settings?.boothType || 'Purchase'}
             options={controlPanel.boothTypes.map(t => ({ value: t, label: t }))}
             onChange={e => {
               const updated = { ...estimate, settings: { ...estimate.settings, boothType: e.target.value } };
               setEstimate(updated);
-              saveEstimate(updated);
+              saveEstimate(updated, getToken);
             }} />
           <div>
             <p className="text-xs font-medium text-slate-400 mb-1">Production City</p>

@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { useAuth } from '@clerk/clerk-react';
 import { Card, Select, PageHeader, Stat, Input } from '../components/UI';
 import { formatCurrency, formatNumber } from '../utils/calculations';
 import { saveEstimate } from '../utils/storage';
@@ -6,6 +7,7 @@ import freightData from '../data/freight.json';
 import controlPanel from '../data/control-panel.json';
 
 export default function FreightCalculator({ estimate, setEstimate }) {
+  const { getToken } = useAuth();
   if (!estimate) {
     return <div className="text-center py-20"><p className="text-slate-400">Please create or select an estimate from the Dashboard first.</p></div>;
   }
@@ -27,7 +29,7 @@ export default function FreightCalculator({ estimate, setEstimate }) {
     const newFreight = { ...estimate.freight, ...updates };
     const updated = { ...estimate, freight: newFreight };
     setEstimate(updated);
-    saveEstimate(updated);
+    saveEstimate(updated, getToken);
   }
 
   const rate = useMemo(() => {
