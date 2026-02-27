@@ -30,8 +30,12 @@ export async function saveEstimate(estimate, getToken) {
   }
 
   try {
-    const supabase = await supabaseWithAuth(getToken);
     const token = await getToken({ template: 'supabase' });
+    if (!token) {
+      alert('No Supabase JWT token returned from Clerk. Check JWT template name is exactly "supabase".');
+      throw new Error('No token');
+    }
+    const supabase = await supabaseWithAuth(getToken);
     const payload = JSON.parse(atob(token.split('.')[1]));
     const userId = payload.sub;
 
@@ -53,10 +57,14 @@ export async function saveEstimate(estimate, getToken) {
       .select()
       .single();
 
-    if (error) throw error;
+    if (error) {
+      alert('Supabase save error: ' + error.message);
+      throw error;
+    }
 
     return { ...estimate, id: data.id };
   } catch (error) {
+    alert('Save failed: ' + (error?.message || JSON.stringify(error)));
     console.error('Error saving estimate:', error);
     throw error;
   }
