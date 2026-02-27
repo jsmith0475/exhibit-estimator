@@ -1,6 +1,10 @@
 import { useMemo } from 'react';
-import { Card, PageHeader, Stat } from '../components/UI';
+import { Card, PageHeader, Stat, Button } from '../components/UI';
 import { formatCurrency, formatNumber, formatPercent, calcPartCost, calcGraphicSqFt, calcCrateCost } from '../utils/calculations';
+import { FileText } from 'lucide-react';
+import { pdf } from '@react-pdf/renderer';
+import ProposalPDF from '../components/ProposalPDF';
+import { generateProposalFilename } from '../utils/pdfHelpers';
 import controlPanel from '../data/control-panel.json';
 import prodSummaryData from '../data/prod-summary.json';
 
@@ -155,11 +159,29 @@ export default function ProductionSummary({ estimate }) {
     };
   }, [estimate, laborCost, laborSellRate, materialMarkup, productionDays]);
 
+  async function handleGenerateProposal() {
+    const blob = await pdf(
+      <ProposalPDF estimate={estimate} settings={estimate.settings} />
+    ).toBlob();
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = generateProposalFilename(estimate);
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
   return (
     <div>
       <PageHeader
         title="Production Summary"
         subtitle={`Auto-generated from all modules • ${estimate.settings?.productionCity || 'Chicago'} • ${productionDays} production days`}
+        actions={
+          <Button onClick={handleGenerateProposal}>
+            <FileText size={16} /> Generate Proposal
+          </Button>
+        }
       />
 
       {/* Key Metrics */}

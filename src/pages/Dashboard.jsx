@@ -1,10 +1,13 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@clerk/clerk-react';
-import { Plus, FileDown, FileUp, Trash2, Clock, DollarSign } from 'lucide-react';
+import { Plus, FileDown, FileUp, Trash2, Clock, DollarSign, FileText } from 'lucide-react';
 import { Card, Button, PageHeader, Stat, Badge, Input } from '../components/UI';
 import { getAllEstimates, deleteEstimate, exportEstimate, importEstimate, saveEstimate } from '../utils/storage';
 import { formatCurrency, generateId } from '../utils/calculations';
+import { PDFDownloadLink, pdf } from '@react-pdf/renderer';
+import ProposalPDF from '../components/ProposalPDF';
+import { generateProposalFilename } from '../utils/pdfHelpers';
 
 export default function Dashboard({ estimate, setEstimate }) {
   const navigate = useNavigate();
@@ -86,6 +89,19 @@ export default function Dashboard({ estimate, setEstimate }) {
       alert('Failed to import: ' + err.message);
     }
     e.target.value = '';
+  }
+
+  async function handleGenerateProposal(est) {
+    const blob = await pdf(
+      <ProposalPDF estimate={est} settings={est.settings} />
+    ).toBlob();
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = generateProposalFilename(est);
+    link.click();
+    URL.revokeObjectURL(url);
   }
 
   return (
@@ -173,10 +189,13 @@ export default function Dashboard({ estimate, setEstimate }) {
                 <div className="flex items-center gap-4">
                   <span className="text-lg font-semibold text-green-400">{formatCurrency(est.budget || 0)}</span>
                   <div className="flex gap-1">
-                    <Button variant="ghost" size="sm" onClick={(e) => { e.stopPropagation(); handleExport(est); }}>
+                    <Button variant="ghost" size="sm" onClick={(e) => { e.stopPropagation(); handleGenerateProposal(est); }} title="Generate Proposal">
+                      <FileText size={14} />
+                    </Button>
+                    <Button variant="ghost" size="sm" onClick={(e) => { e.stopPropagation(); handleExport(est); }} title="Export JSON">
                       <FileDown size={14} />
                     </Button>
-                    <Button variant="ghost" size="sm" onClick={(e) => { e.stopPropagation(); handleDelete(est.id); }}>
+                    <Button variant="ghost" size="sm" onClick={(e) => { e.stopPropagation(); handleDelete(est.id); }} title="Delete">
                       <Trash2 size={14} className="text-red-400" />
                     </Button>
                   </div>
