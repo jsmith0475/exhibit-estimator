@@ -61,6 +61,21 @@ export async function saveEstimate(estimate, getToken) {
   // Apply migration before saving
   const migratedEstimate = migrateEstimateToWorksheets(estimate);
 
+  // Auto-increment version on save
+  if (migratedEstimate.settings) {
+    const estimates = !checkSupabaseConfig() || !getToken
+      ? getAllEstimatesLocal()
+      : await getAllEstimates(getToken);
+    const existingEstimate = estimates.find(e => e.id === migratedEstimate.id);
+
+    // Only increment version if this is an update (not a new estimate)
+    if (existingEstimate && existingEstimate.settings?.version) {
+      migratedEstimate.settings.version = (existingEstimate.settings.version || 1) + 1;
+    } else if (!migratedEstimate.settings.version) {
+      migratedEstimate.settings.version = 1;
+    }
+  }
+
   if (!checkSupabaseConfig() || !getToken) {
     const estimates = getAllEstimatesLocal();
     const idx = estimates.findIndex(e => e.id === migratedEstimate.id);

@@ -54,6 +54,10 @@ export default function Dashboard({ estimate, setEstimate }) {
         boothType: 'Purchase',
         estimator: '',
         ae: '',
+        jobNumber: '',
+        version: 1,
+        builder: '',
+        shippingMethod: 'Standard',
         materialMarkup: 1.59,
         buyOutsMarkup: 3.14,
         productionDays: 30,
@@ -178,30 +182,72 @@ export default function Dashboard({ estimate, setEstimate }) {
           className="mb-6"
         >
           {showDetailsExpanded && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-sm font-medium text-slate-400 mb-1">Show Open Date</label>
-                <Input
-                  type="date"
-                  value={estimate.showOpenDate || ''}
-                  onChange={async (e) => {
-                    const updated = { ...estimate, showOpenDate: e.target.value };
-                    setEstimate(updated);
-                    await saveEstimate(updated, getToken);
-                  }}
-                />
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-slate-400 mb-1">Show Open Date</label>
+                  <Input
+                    type="date"
+                    value={estimate.showOpenDate || ''}
+                    onChange={async (e) => {
+                      const updated = { ...estimate, showOpenDate: e.target.value };
+                      setEstimate(updated);
+                      await saveEstimate(updated, getToken);
+                    }}
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-400 mb-1">Show Close Date</label>
+                  <Input
+                    type="date"
+                    value={estimate.showCloseDate || ''}
+                    onChange={async (e) => {
+                      const updated = { ...estimate, showCloseDate: e.target.value };
+                      setEstimate(updated);
+                      await saveEstimate(updated, getToken);
+                    }}
+                  />
+                </div>
               </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-400 mb-1">Show Close Date</label>
-                <Input
-                  type="date"
-                  value={estimate.showCloseDate || ''}
-                  onChange={async (e) => {
-                    const updated = { ...estimate, showCloseDate: e.target.value };
-                    setEstimate(updated);
-                    await saveEstimate(updated, getToken);
-                  }}
-                />
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-slate-400 mb-1">Job Number</label>
+                  <Input
+                    type="text"
+                    placeholder="e.g., 2024-001"
+                    value={estimate.settings?.jobNumber || ''}
+                    onChange={async (e) => {
+                      const updated = {
+                        ...estimate,
+                        settings: { ...estimate.settings, jobNumber: e.target.value }
+                      };
+                      setEstimate(updated);
+                      await saveEstimate(updated, getToken);
+                    }}
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-400 mb-1">Builder</label>
+                  <Input
+                    type="text"
+                    placeholder="e.g., Crossroads-Abitzy"
+                    value={estimate.settings?.builder || ''}
+                    onChange={async (e) => {
+                      const updated = {
+                        ...estimate,
+                        settings: { ...estimate.settings, builder: e.target.value }
+                      };
+                      setEstimate(updated);
+                      await saveEstimate(updated, getToken);
+                    }}
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-400 mb-1">Version</label>
+                  <div className="text-slate-300 px-3 py-2 bg-slate-800/50 rounded-lg border border-slate-700">
+                    Version {estimate.settings?.version || 1}
+                  </div>
+                </div>
               </div>
             </div>
           )}

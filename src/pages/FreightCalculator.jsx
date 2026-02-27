@@ -14,9 +14,12 @@ export default function FreightCalculator({ estimate, setEstimate }) {
 
   const [origin, setOrigin] = useState(estimate.freight?.origin || '');
   const [destination, setDestination] = useState(estimate.freight?.destination || '');
-  const [freightType, setFreightType] = useState(estimate.freight?.type || 'standard');
   const [trailerReq, setTrailerReq] = useState(estimate.freight?.trailerReq || 1);
   const [roundTrip, setRoundTrip] = useState(estimate.freight?.roundTrip ?? true);
+
+  // Use shippingMethod from settings, defaulting to 'Standard'
+  const shippingMethod = estimate.settings?.shippingMethod || 'Standard';
+  const freightType = shippingMethod.toLowerCase();
 
   const freightMatrix = freightType === 'advance' ? freightData.advance
     : freightType === 'direct' ? freightData.direct
@@ -68,14 +71,21 @@ export default function FreightCalculator({ estimate, setEstimate }) {
       <Card className="mb-6">
         <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
           <Select
-            label="Freight Type"
+            label="Shipping Method"
             tooltip="Standard, Advance, or Direct show shipping"
-            value={freightType}
-            onChange={e => { setFreightType(e.target.value); updateFreight({ type: e.target.value }); }}
+            value={shippingMethod}
+            onChange={async (e) => {
+              const updated = {
+                ...estimate,
+                settings: { ...estimate.settings, shippingMethod: e.target.value }
+              };
+              setEstimate(updated);
+              await saveEstimate(updated, getToken);
+            }}
             options={[
-              { value: 'standard', label: 'Standard Shows' },
-              { value: 'advance', label: 'Advance Shows' },
-              { value: 'direct', label: 'Direct Shows' },
+              { value: 'Standard', label: 'Standard Shows' },
+              { value: 'Advance', label: 'Advance Shows' },
+              { value: 'Direct', label: 'Direct Shows' },
             ]}
           />
           <Select

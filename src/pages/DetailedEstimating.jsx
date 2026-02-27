@@ -230,25 +230,37 @@ export default function DetailedEstimating({ estimate, setEstimate }) {
 
       {/* Worksheet info */}
       <Card className="mb-6">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <Input label="Worksheet Description"
-            value={activeWorksheet?.description || ''}
-            onChange={e => updateWorksheet(activeWorksheetId, { description: e.target.value })}
-          />
-          <Select label="Booth Type" value={estimate.settings?.boothType || 'Purchase'}
-            options={controlPanel.boothTypes.map(t => ({ value: t, label: t }))}
-            onChange={e => {
-              const updated = { ...estimate, settings: { ...estimate.settings, boothType: e.target.value } };
-              setEstimate(updated);
-              saveEstimate(updated, getToken);
-            }} />
-          <div>
-            <p className="text-xs font-medium text-slate-400 mb-1">Production City</p>
-            <p className="text-sm text-slate-200">{estimate.settings?.productionCity || 'Chicago'} — {formatCurrency(laborSellRate)}/hr</p>
+        <div className="space-y-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div>
+              <p className="text-xs font-medium text-slate-400 mb-1">Job Number</p>
+              <p className="text-sm text-slate-200">{estimate.settings?.jobNumber || '—'}</p>
+            </div>
+            <div>
+              <p className="text-xs font-medium text-slate-400 mb-1">Version</p>
+              <p className="text-sm text-slate-200">Version {estimate.settings?.version || 1}</p>
+            </div>
+            <div>
+              <p className="text-xs font-medium text-slate-400 mb-1">Production City</p>
+              <p className="text-sm text-slate-200">{estimate.settings?.productionCity || 'Chicago'} — {formatCurrency(laborSellRate)}/hr</p>
+            </div>
+            <div>
+              <p className="text-xs font-medium text-slate-400 mb-1">Active Worksheet</p>
+              <p className="text-sm text-slate-200">{activeWorksheet?.name}</p>
+            </div>
           </div>
-          <div>
-            <p className="text-xs font-medium text-slate-400 mb-1">Active Worksheet</p>
-            <p className="text-sm text-slate-200">{activeWorksheet?.name}</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Input label="Worksheet Description"
+              value={activeWorksheet?.description || ''}
+              onChange={e => updateWorksheet(activeWorksheetId, { description: e.target.value })}
+            />
+            <Select label="Booth Type" value={estimate.settings?.boothType || 'Purchase'}
+              options={controlPanel.boothTypes.map(t => ({ value: t, label: t }))}
+              onChange={e => {
+                const updated = { ...estimate, settings: { ...estimate.settings, boothType: e.target.value } };
+                setEstimate(updated);
+                saveEstimate(updated, getToken);
+              }} />
           </div>
         </div>
       </Card>

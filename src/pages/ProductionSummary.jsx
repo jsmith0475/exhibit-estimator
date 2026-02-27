@@ -159,6 +159,28 @@ export default function ProductionSummary({ estimate, setEstimate }) {
         subtitle="Comprehensive roll-up of all estimate modules"
       />
 
+      {/* Job Info */}
+      <Card className="mb-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div>
+            <p className="text-xs font-medium text-slate-400 mb-1">Job Number</p>
+            <p className="text-sm text-slate-200">{estimate.settings?.jobNumber || '—'}</p>
+          </div>
+          <div>
+            <p className="text-xs font-medium text-slate-400 mb-1">Version</p>
+            <p className="text-sm text-slate-200">Version {estimate.settings?.version || 1}</p>
+          </div>
+          <div>
+            <p className="text-xs font-medium text-slate-400 mb-1">Client</p>
+            <p className="text-sm text-slate-200">{estimate.clientName || '—'}</p>
+          </div>
+          <div>
+            <p className="text-xs font-medium text-slate-400 mb-1">Show</p>
+            <p className="text-sm text-slate-200">{estimate.showName || '—'}</p>
+          </div>
+        </div>
+      </Card>
+
       {/* Summary Stats */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
         <Card>

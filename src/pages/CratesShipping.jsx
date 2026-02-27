@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useAuth } from '@clerk/clerk-react';
-import { Plus, Trash2 } from 'lucide-react';
+import { Plus, Trash2, ChevronDown, ChevronUp, Phone } from 'lucide-react';
 import { Card, Input, Select, Button, PageHeader, Stat } from '../components/UI';
 import { formatCurrency, formatNumber, calcCrateCost, generateId } from '../utils/calculations';
 import { saveEstimate } from '../utils/storage';
@@ -14,6 +14,14 @@ export default function CratesShipping({ estimate, setEstimate }) {
   }
 
   const [items, setItems] = useState(estimate.crates || []);
+  const [vendorExpanded, setVendorExpanded] = useState(false);
+
+  // Vendor directory static data
+  const vendors = [
+    { name: "Don & Lee's Awning", contact: "Bob", phone: "384-8606" },
+    { name: "Double Decks Unlimited", contact: "Lisa", phone: "888/763-4700" },
+    { name: "DSA Phototech", contact: "Beverly Frick", phone: "310/559-9870" }
+  ];
 
   const laborRateData = controlPanel.laborRates.find(r => r.city === (estimate.settings?.productionCity || 'Chicago'));
   const laborRate = laborRateData?.rate || 93;
@@ -193,6 +201,42 @@ export default function CratesShipping({ estimate, setEstimate }) {
             </div>
           )}
         </div>
+      </Card>
+
+      {/* Vendor Directory */}
+      <Card
+        title={
+          <div className="flex items-center justify-between">
+            <span>Vendor Directory</span>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setVendorExpanded(!vendorExpanded)}
+            >
+              {vendorExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+            </Button>
+          </div>
+        }
+      >
+        {vendorExpanded && (
+          <div className="space-y-3">
+            {vendors.map((vendor, index) => (
+              <div
+                key={index}
+                className="flex items-center justify-between p-3 rounded-lg border border-slate-700 bg-slate-800/20"
+              >
+                <div>
+                  <div className="font-medium text-slate-200">{vendor.name}</div>
+                  <div className="text-sm text-slate-400">Contact: {vendor.contact}</div>
+                </div>
+                <div className="flex items-center gap-2 text-blue-400">
+                  <Phone size={14} />
+                  <span className="font-mono">{vendor.phone}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </Card>
     </div>
   );

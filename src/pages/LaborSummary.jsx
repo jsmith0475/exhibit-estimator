@@ -89,6 +89,28 @@ export default function LaborSummary({ estimate }) {
         subtitle={`Hours by trade across all worksheets • ${estimate.settings?.productionCity || 'Chicago'}`}
       />
 
+      {/* Job Info */}
+      <Card className="mb-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div>
+            <p className="text-xs font-medium text-slate-400 mb-1">Job Number</p>
+            <p className="text-sm text-slate-200">{estimate.settings?.jobNumber || '—'}</p>
+          </div>
+          <div>
+            <p className="text-xs font-medium text-slate-400 mb-1">Version</p>
+            <p className="text-sm text-slate-200">Version {estimate.settings?.version || 1}</p>
+          </div>
+          <div>
+            <p className="text-xs font-medium text-slate-400 mb-1">Production City</p>
+            <p className="text-sm text-slate-200">{estimate.settings?.productionCity || 'Chicago'}</p>
+          </div>
+          <div>
+            <p className="text-xs font-medium text-slate-400 mb-1">Labor Rate</p>
+            <p className="text-sm text-slate-200">{formatCurrency(laborSellRate)}/hr</p>
+          </div>
+        </div>
+      </Card>
+
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
         <Card><Stat label="Total Labor Hours" value={formatNumber(laborData.totalAllHours, 1)} color="blue" /></Card>

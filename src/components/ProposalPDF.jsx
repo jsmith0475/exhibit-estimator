@@ -217,8 +217,14 @@ const ProposalPDF = ({ estimate, settings }) => {
 
         <View style={{ marginTop: 60 }}>
           <Text style={styles.coverDate}>Date Prepared: {formatProposalDate(clientData.date)}</Text>
+          {estimate.settings?.jobNumber && (
+            <Text style={styles.coverDate}>Job Number: {estimate.settings.jobNumber}</Text>
+          )}
           <Text style={styles.coverDate}>Prepared By: {clientData.estimator || 'TBD'}</Text>
           <Text style={styles.coverDate}>Account Executive: {clientData.ae || 'TBD'}</Text>
+          {estimate.settings?.builder && (
+            <Text style={styles.coverDate}>Builder: {estimate.settings.builder}</Text>
+          )}
         </View>
 
         <Text style={styles.footer}>CONFIDENTIAL</Text>
