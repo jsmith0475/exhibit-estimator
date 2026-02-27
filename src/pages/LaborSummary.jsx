@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 import { Card, PageHeader, Stat } from '../components/UI';
-import { formatCurrency, formatNumber } from '../utils/calculations';
+import { formatCurrency, formatNumber, calcWorksheetLabor } from '../utils/calculations';
 import controlPanel from '../data/control-panel.json';
+import prodSummary from '../data/prod-summary.json';
 
 const TRADES = ['Foreman', 'Carpenter', 'GEM', 'CNC', 'Metal', 'Paint', 'Electrical', 'Warehouse'];
 
@@ -18,33 +19,34 @@ export default function LaborSummary({ estimate }) {
   const laborData = useMemo(() => {
     const modules = [];
 
-    // Process each worksheet
+    // Process each worksheet with new labor allocation
     const worksheets = estimate.worksheets || [];
     worksheets.forEach((ws, index) => {
-      if (!ws.parts || ws.parts.length === 0) return;
+      // Skip empty worksheets
+      if ((!ws.parts || ws.parts.length === 0) && !ws.laborAllocation) return;
+
+      // Calculate labor allocation for this worksheet
+      const laborCalc = calcWorksheetLabor(ws, { laborCost });
 
       const partsDept = {};
       TRADES.forEach(t => partsDept[t] = 0);
 
-      ws.parts.forEach(p => {
-        const qty = p.qty || 0;
-        partsDept.GEM += (p.totalHandlLabor || 0) * qty;
-        // Fab hours go to appropriate department based on category
-        if (p.category?.includes('Cor-Lite') || p.category?.includes('Melamine') || p.category?.includes('Hard Wall')) {
-          partsDept.GEM += (p.fabHours || 0) * qty;
-        } else if (p.category?.includes('AGAM') || p.category?.includes('Metal')) {
-          partsDept.Metal += (p.fabHours || 0) * qty;
-        } else if (p.category?.includes('plywood') || p.category?.includes('Counter') || p.category?.includes('Custom')) {
-          partsDept.Carpenter += (p.fabHours || 0) * qty;
-        } else {
-          partsDept.GEM += (p.fabHours || 0) * qty;
-        }
-      });
+      // Map calculated hours to department columns
+      partsDept.Foreman = ws.laborAllocation?.foreman || 0;
+      partsDept.Carpenter = (ws.laborAllocation?.carpenter || 0) + (ws.laborAllocation?.carpenterCnc || 0);
+      partsDept.GEM = laborCalc.departments.gemTotal || 0;
+      partsDept.CNC = ws.laborAllocation?.carpenterCnc || 0;
+      partsDept.Metal = ws.laborAllocation?.metalShop || 0;
+      partsDept.Paint = ws.laborAllocation?.painter || 0;
+      partsDept.Electrical = ws.laborAllocation?.electrical || 0;
+      partsDept.Warehouse = ws.laborAllocation?.warehouse || 0;
 
       modules.push({
         name: ws.name || `Worksheet ${index + 1}`,
         description: ws.description,
-        hours: partsDept
+        hours: partsDept,
+        overhead: laborCalc.overhead,
+        totalHours: laborCalc.totalHours
       });
     });
 
@@ -95,22 +97,26 @@ export default function LaborSummary({ estimate }) {
         <Card><Stat label="Production Days" value={productionDays} color="white" /></Card>
       </div>
 
-      {/* Hours by Trade */}
-      <Card title="Hours by Trade" className="mb-6">
+      {/* Hours by Trade - Per Worksheet */}
+      <Card title="Hours by Trade - Per Worksheet" className="mb-6">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-[#334155] text-xs text-slate-500 uppercase">
-                <th className="py-2 px-3 text-left">Module</th>
+                <th className="py-2 px-3 text-left">Worksheet</th>
                 {TRADES.map(t => (
                   <th key={t} className="py-2 px-3 text-right">{t}</th>
                 ))}
+                <th className="py-2 px-3 text-right">Shop</th>
+                <th className="py-2 px-3 text-right">Overhead</th>
                 <th className="py-2 px-3 text-right">Total</th>
               </tr>
             </thead>
             <tbody>
               {laborData.modules.map((m, i) => {
-                const modTotal = TRADES.reduce((s, t) => s + (m.hours[t] || 0), 0);
+                const shopTotal = TRADES.reduce((s, t) => s + (m.hours[t] || 0), 0);
+                const overheadTotal = m.overhead ?
+                  (m.overhead.design + m.overhead.detailing + m.overhead.pm + m.overhead.amEst) : 0;
                 return (
                   <tr key={i} className="border-b border-[#334155]/50 hover:bg-[#334155]/20">
                     <td className="py-2 px-3">
@@ -122,7 +128,9 @@ export default function LaborSummary({ estimate }) {
                         {(m.hours[t] || 0) > 0 ? formatNumber(m.hours[t], 1) : '—'}
                       </td>
                     ))}
-                    <td className="py-2 px-3 text-right font-medium text-blue-400">{formatNumber(modTotal, 1)}</td>
+                    <td className="py-2 px-3 text-right text-slate-300">{formatNumber(shopTotal, 1)}</td>
+                    <td className="py-2 px-3 text-right text-yellow-400">{formatNumber(overheadTotal, 1)}</td>
+                    <td className="py-2 px-3 text-right font-medium text-blue-400">{formatNumber(m.totalHours || shopTotal, 1)}</td>
                   </tr>
                 );
               })}
@@ -135,9 +143,58 @@ export default function LaborSummary({ estimate }) {
                     {laborData.totals[t] > 0 ? formatNumber(laborData.totals[t], 1) : '—'}
                   </td>
                 ))}
+                <td className="py-2 px-3 text-right text-slate-200">{formatNumber(laborData.totalAllHours, 1)}</td>
+                <td className="py-2 px-3 text-right text-yellow-400">—</td>
                 <td className="py-2 px-3 text-right text-blue-400">{formatNumber(laborData.totalAllHours, 1)}</td>
               </tr>
             </tfoot>
+          </table>
+        </div>
+      </Card>
+
+      {/* Overhead Breakdown */}
+      <Card title="Overhead Department Hours" className="mb-6">
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-[#334155] text-xs text-slate-500 uppercase">
+                <th className="py-2 px-3 text-left">Worksheet</th>
+                <th className="py-2 px-3 text-right">Design (5%)</th>
+                <th className="py-2 px-3 text-right">Detail (4%)</th>
+                <th className="py-2 px-3 text-right">PM (4%)</th>
+                <th className="py-2 px-3 text-right">AM/EST (2%)</th>
+                <th className="py-2 px-3 text-right">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {laborData.modules.filter(m => m.overhead).map((m, i) => {
+                const total = m.overhead.design + m.overhead.detailing + m.overhead.pm + m.overhead.amEst;
+                return (
+                  <tr key={i} className="border-b border-[#334155]/50 hover:bg-[#334155]/20">
+                    <td className="py-2 px-3">
+                      <p className="font-medium text-slate-200">{m.name}</p>
+                    </td>
+                    <td className="py-2 px-3 text-right text-slate-300">
+                      {formatNumber(m.overhead.design, 1)}
+                      <span className="text-xs text-slate-500 ml-1">@ ${prodSummary.departmentRates.Design}/hr</span>
+                    </td>
+                    <td className="py-2 px-3 text-right text-slate-300">
+                      {formatNumber(m.overhead.detailing, 1)}
+                      <span className="text-xs text-slate-500 ml-1">@ ${prodSummary.departmentRates.Detail}/hr</span>
+                    </td>
+                    <td className="py-2 px-3 text-right text-slate-300">
+                      {formatNumber(m.overhead.pm, 1)}
+                      <span className="text-xs text-slate-500 ml-1">@ ${prodSummary.departmentRates.PM}/hr</span>
+                    </td>
+                    <td className="py-2 px-3 text-right text-slate-300">
+                      {formatNumber(m.overhead.amEst, 1)}
+                      <span className="text-xs text-slate-500 ml-1">@ ${prodSummary.departmentRates.AM}/hr</span>
+                    </td>
+                    <td className="py-2 px-3 text-right font-medium text-yellow-400">{formatNumber(total, 1)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
           </table>
         </div>
       </Card>

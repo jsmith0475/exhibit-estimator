@@ -188,6 +188,94 @@ export function calcProductionSummary(modules, settings) {
   };
 }
 
+// Calculate worksheet labor allocation
+export function calcWorksheetLabor(worksheet, settings) {
+  const { laborCost } = settings || {};
+  const laborRate = laborCost || 69.54;
+
+  // Auto-calculate GEM hours from parts
+  let gemFabHours = 0;
+  let gemHandlingHours = 0;
+  let gemPreAssembly = 0;
+  let gemReturnToStock = 0;
+
+  const parts = worksheet?.parts || [];
+  parts.forEach(part => {
+    const qty = part.qty || 0;
+
+    // GEM handling hours
+    gemHandlingHours += (part.totalHandlLabor || 0) * qty;
+
+    // Pre-assembly and return to stock (would come from parts catalog)
+    gemPreAssembly += (part.preAssemblyHours || 0) * qty;
+    gemReturnToStock += (part.returnToStockHours || 0) * qty;
+
+    // GEM fabrication hours for certain categories
+    if (part.category?.includes('Cor-Lite') ||
+        part.category?.includes('Melamine') ||
+        part.category?.includes('Hard Wall')) {
+      gemFabHours += (part.fabHours || 0) * qty;
+    }
+  });
+
+  // Manual departments (from user input, stored in worksheet.laborAllocation)
+  const manual = worksheet.laborAllocation || {};
+  const carpenter = manual.carpenter || 0;
+  const carpenterCnc = manual.carpenterCnc || 0;
+  const foreman = manual.foreman || 0;
+  const metalShop = manual.metalShop || 0;
+  const electrical = manual.electrical || 0;
+  const painter = manual.painter || 0;
+  const graphics = manual.graphics || 0;
+  const graphicsMgr = manual.graphicsMgr || 0;
+  const warehouse = manual.warehouse || 0;
+
+  // Total GEM hours
+  const totalGemHours = gemFabHours + gemHandlingHours + gemPreAssembly + gemReturnToStock;
+
+  // Total shop hours (excluding overhead)
+  const totalShopHours = carpenter + carpenterCnc + totalGemHours + foreman +
+    metalShop + electrical + painter + graphics + graphicsMgr + warehouse;
+
+  // Overhead departments (computed as % of total shop hours)
+  const design = totalShopHours * 0.05;
+  const detailing = totalShopHours * 0.04;
+  const pm = totalShopHours * 0.04;
+  const amEst = totalShopHours * 0.02; // Fixed allocation
+
+  const totalOverheadHours = design + detailing + pm + amEst;
+  const totalHours = totalShopHours + totalOverheadHours;
+
+  return {
+    departments: {
+      carpenter,
+      carpenterCnc,
+      gemFab: gemFabHours,
+      gemPreAssembly,
+      gemReturnToStock,
+      gemHandling: gemHandlingHours,
+      gemTotal: totalGemHours,
+      foreman,
+      metalShop,
+      electrical,
+      painter,
+      graphics,
+      graphicsMgr,
+      warehouse
+    },
+    overhead: {
+      design,
+      detailing,
+      pm,
+      amEst
+    },
+    totalShopHours,
+    totalOverheadHours,
+    totalHours,
+    laborCost: totalHours * laborRate
+  };
+}
+
 // Generate unique ID
 export function generateId() {
   return Date.now().toString(36) + Math.random().toString(36).substr(2);

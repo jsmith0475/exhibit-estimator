@@ -1,8 +1,8 @@
 import { useState, useMemo } from 'react';
 import { useAuth } from '@clerk/clerk-react';
-import { Plus, Trash2, Search, X, Edit2, Check } from 'lucide-react';
+import { Plus, Trash2, Search, X, Edit2, Check, ChevronDown, ChevronUp } from 'lucide-react';
 import { Card, Input, Select, Button, PageHeader, Stat } from '../components/UI';
-import { formatCurrency, formatNumber, calcWorksheetTotals } from '../utils/calculations';
+import { formatCurrency, formatNumber, calcWorksheetTotals, calcWorksheetLabor } from '../utils/calculations';
 import { saveEstimate } from '../utils/storage';
 import partsCatalog from '../data/parts-catalog.json';
 import controlPanel from '../data/control-panel.json';
@@ -36,6 +36,7 @@ export default function DetailedEstimating({ estimate, setEstimate }) {
   const [categoryFilter, setCategoryFilter] = useState('');
   const [editingTab, setEditingTab] = useState(null);
   const [editingName, setEditingName] = useState('');
+  const [expandedLabor, setExpandedLabor] = useState(false);
 
   const activeWorksheet = estimate.worksheets?.find(ws => ws.id === activeWorksheetId) || estimate.worksheets?.[0];
 
@@ -132,6 +133,21 @@ export default function DetailedEstimating({ estimate, setEstimate }) {
       materialMarkup: materialMarkup
     });
   }, [activeWorksheet, laborRate, materialMarkup]);
+
+  const laborAllocation = useMemo(() => {
+    return calcWorksheetLabor(activeWorksheet, {
+      laborCost: laborRate
+    });
+  }, [activeWorksheet, laborRate]);
+
+  function updateLaborAllocation(field, value) {
+    const currentAllocation = activeWorksheet.laborAllocation || {};
+    const updated = {
+      ...currentAllocation,
+      [field]: parseFloat(value) || 0
+    };
+    updateWorksheet(activeWorksheetId, { laborAllocation: updated });
+  }
 
   return (
     <div>
@@ -363,6 +379,194 @@ export default function DetailedEstimating({ estimate, setEstimate }) {
               </div>
             )}
           </div>
+        </Card>
+
+        {/* Labor Allocation Section */}
+        <Card className="mt-4">
+          <div
+            className="flex items-center justify-between cursor-pointer p-4 -m-4 mb-0"
+            onClick={() => setExpandedLabor(!expandedLabor)}
+          >
+            <h3 className="text-lg font-semibold text-slate-200">Labor Allocation</h3>
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-slate-400">
+                Total: {formatNumber(laborAllocation.totalHours, 1)} hrs
+              </span>
+              {expandedLabor ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+            </div>
+          </div>
+
+          {expandedLabor && (
+            <div className="mt-4 pt-4 border-t border-[#334155]">
+              {/* Auto-calculated GEM hours */}
+              <div className="mb-4">
+                <h4 className="text-sm font-medium text-slate-300 mb-2">Auto-Calculated (from parts)</h4>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                  <div className="p-2 bg-[#1e293b] rounded">
+                    <p className="text-xs text-slate-500">GEM Handling</p>
+                    <p className="text-slate-200">{formatNumber(laborAllocation.departments.gemHandling, 1)} hrs</p>
+                  </div>
+                  <div className="p-2 bg-[#1e293b] rounded">
+                    <p className="text-xs text-slate-500">GEM Fabrication</p>
+                    <p className="text-slate-200">{formatNumber(laborAllocation.departments.gemFab, 1)} hrs</p>
+                  </div>
+                  <div className="p-2 bg-[#1e293b] rounded">
+                    <p className="text-xs text-slate-500">GEM Total</p>
+                    <p className="text-blue-400 font-medium">{formatNumber(laborAllocation.departments.gemTotal, 1)} hrs</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Manual department inputs */}
+              <div className="mb-4">
+                <h4 className="text-sm font-medium text-slate-300 mb-2">Manual Department Hours</h4>
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                  <div>
+                    <label className="text-xs text-slate-500">Carpenter</label>
+                    <input
+                      type="number"
+                      min="0"
+                      step="0.5"
+                      className="w-full bg-[#334155] rounded px-2 py-1 text-sm text-slate-200"
+                      value={activeWorksheet.laborAllocation?.carpenter || 0}
+                      onChange={e => updateLaborAllocation('carpenter', e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs text-slate-500">CNC</label>
+                    <input
+                      type="number"
+                      min="0"
+                      step="0.5"
+                      className="w-full bg-[#334155] rounded px-2 py-1 text-sm text-slate-200"
+                      value={activeWorksheet.laborAllocation?.carpenterCnc || 0}
+                      onChange={e => updateLaborAllocation('carpenterCnc', e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs text-slate-500">Foreman</label>
+                    <input
+                      type="number"
+                      min="0"
+                      step="0.5"
+                      className="w-full bg-[#334155] rounded px-2 py-1 text-sm text-slate-200"
+                      value={activeWorksheet.laborAllocation?.foreman || 0}
+                      onChange={e => updateLaborAllocation('foreman', e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs text-slate-500">Metal Shop</label>
+                    <input
+                      type="number"
+                      min="0"
+                      step="0.5"
+                      className="w-full bg-[#334155] rounded px-2 py-1 text-sm text-slate-200"
+                      value={activeWorksheet.laborAllocation?.metalShop || 0}
+                      onChange={e => updateLaborAllocation('metalShop', e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs text-slate-500">Electrical</label>
+                    <input
+                      type="number"
+                      min="0"
+                      step="0.5"
+                      className="w-full bg-[#334155] rounded px-2 py-1 text-sm text-slate-200"
+                      value={activeWorksheet.laborAllocation?.electrical || 0}
+                      onChange={e => updateLaborAllocation('electrical', e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs text-slate-500">Painter</label>
+                    <input
+                      type="number"
+                      min="0"
+                      step="0.5"
+                      className="w-full bg-[#334155] rounded px-2 py-1 text-sm text-slate-200"
+                      value={activeWorksheet.laborAllocation?.painter || 0}
+                      onChange={e => updateLaborAllocation('painter', e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs text-slate-500">Graphics</label>
+                    <input
+                      type="number"
+                      min="0"
+                      step="0.5"
+                      className="w-full bg-[#334155] rounded px-2 py-1 text-sm text-slate-200"
+                      value={activeWorksheet.laborAllocation?.graphics || 0}
+                      onChange={e => updateLaborAllocation('graphics', e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs text-slate-500">Graphics Mgr</label>
+                    <input
+                      type="number"
+                      min="0"
+                      step="0.5"
+                      className="w-full bg-[#334155] rounded px-2 py-1 text-sm text-slate-200"
+                      value={activeWorksheet.laborAllocation?.graphicsMgr || 0}
+                      onChange={e => updateLaborAllocation('graphicsMgr', e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs text-slate-500">Warehouse</label>
+                    <input
+                      type="number"
+                      min="0"
+                      step="0.5"
+                      className="w-full bg-[#334155] rounded px-2 py-1 text-sm text-slate-200"
+                      value={activeWorksheet.laborAllocation?.warehouse || 0}
+                      onChange={e => updateLaborAllocation('warehouse', e.target.value)}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Overhead calculations */}
+              <div className="mb-4">
+                <h4 className="text-sm font-medium text-slate-300 mb-2">Overhead (Auto-calculated)</h4>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                  <div className="p-2 bg-[#1e293b] rounded">
+                    <p className="text-xs text-slate-500">Design (5%)</p>
+                    <p className="text-slate-200">{formatNumber(laborAllocation.overhead.design, 1)} hrs</p>
+                    <p className="text-xs text-slate-500 mt-1">@ {formatCurrency(81.70)}/hr</p>
+                  </div>
+                  <div className="p-2 bg-[#1e293b] rounded">
+                    <p className="text-xs text-slate-500">Detail (4%)</p>
+                    <p className="text-slate-200">{formatNumber(laborAllocation.overhead.detailing, 1)} hrs</p>
+                    <p className="text-xs text-slate-500 mt-1">@ {formatCurrency(46.77)}/hr</p>
+                  </div>
+                  <div className="p-2 bg-[#1e293b] rounded">
+                    <p className="text-xs text-slate-500">PM (4%)</p>
+                    <p className="text-slate-200">{formatNumber(laborAllocation.overhead.pm, 1)} hrs</p>
+                    <p className="text-xs text-slate-500 mt-1">@ {formatCurrency(72.25)}/hr</p>
+                  </div>
+                  <div className="p-2 bg-[#1e293b] rounded">
+                    <p className="text-xs text-slate-500">AM/EST (2%)</p>
+                    <p className="text-slate-200">{formatNumber(laborAllocation.overhead.amEst, 1)} hrs</p>
+                    <p className="text-xs text-slate-500 mt-1">@ {formatCurrency(60.10)}/hr</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Summary */}
+              <div className="grid grid-cols-3 gap-3 pt-4 border-t border-[#334155]">
+                <div className="text-center">
+                  <p className="text-xs text-slate-500">Shop Hours</p>
+                  <p className="text-lg font-bold text-slate-200">{formatNumber(laborAllocation.totalShopHours, 1)}</p>
+                </div>
+                <div className="text-center">
+                  <p className="text-xs text-slate-500">Overhead Hours</p>
+                  <p className="text-lg font-bold text-yellow-400">{formatNumber(laborAllocation.totalOverheadHours, 1)}</p>
+                </div>
+                <div className="text-center">
+                  <p className="text-xs text-slate-500">Total Hours</p>
+                  <p className="text-lg font-bold text-blue-400">{formatNumber(laborAllocation.totalHours, 1)}</p>
+                </div>
+              </div>
+            </div>
+          )}
         </Card>
       </div>
     </div>
