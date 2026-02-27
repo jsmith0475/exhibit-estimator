@@ -31,7 +31,9 @@ export async function saveEstimate(estimate, getToken) {
 
   try {
     const supabase = await supabaseWithAuth(getToken);
-    const { userId } = await getToken();
+    const token = await getToken({ template: 'supabase' });
+    const payload = JSON.parse(atob(token.split('.')[1]));
+    const userId = payload.sub;
 
     const estimateData = {
       user_id: userId,
