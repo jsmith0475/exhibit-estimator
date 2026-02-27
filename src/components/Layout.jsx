@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { UserButton } from '@clerk/clerk-react';
 import {
   Home, Calculator, Wrench, Image, Package, FileText, Users, Truck, Settings,
-  Menu, X, ChevronRight
+  Menu, X, ChevronRight, Info, BookOpen
 } from 'lucide-react';
 
 const navItems = [
@@ -16,6 +16,8 @@ const navItems = [
   { path: '/labor', label: 'Labor Summary', icon: Users },
   { path: '/freight', label: 'Freight Calculator', icon: Truck },
   { path: '/settings', label: 'Control Panel', icon: Settings },
+  { path: '/manual', label: 'User Manual', icon: BookOpen },
+  { path: '/about', label: 'About', icon: Info },
 ];
 
 export default function Layout({ children, estimate, onEstimateChange }) {

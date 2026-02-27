@@ -11,6 +11,8 @@ import ProductionSummary from './pages/ProductionSummary';
 import LaborSummary from './pages/LaborSummary';
 import FreightCalculator from './pages/FreightCalculator';
 import ControlPanelPage from './pages/ControlPanel';
+import About from './pages/About';
+import UserManual from './pages/UserManual';
 import { Login } from './pages/Login';
 import { Signup } from './pages/Signup';
 import { ProtectedRoute } from './components/ProtectedRoute';
@@ -85,6 +87,8 @@ export default function App() {
                   <Route path="/labor" element={<LaborSummary estimate={estimate} />} />
                   <Route path="/freight" element={<FreightCalculator estimate={estimate} setEstimate={setEstimate} />} />
                   <Route path="/settings" element={<ControlPanelPage estimate={estimate} setEstimate={setEstimate} />} />
+                  <Route path="/manual" element={<UserManual />} />
+                  <Route path="/about" element={<About />} />
                 </Routes>
               </Layout>
             </ProtectedRoute>
